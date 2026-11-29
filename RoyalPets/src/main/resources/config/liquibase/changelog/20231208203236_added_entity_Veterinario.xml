@@ -9,7 +9,8 @@
     <!--
         Added the entity Veterinario.
     -->
-    <changeSet id="20231208203236-1" author="jhipster">
+    <changeSet id="20231208203236-1" author="Majo">
+      <createSequence sequenceName="sequence_veterinario_id" startValue="1000" incrementBy="1"/>
         <createTable tableName="veterinario">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>
