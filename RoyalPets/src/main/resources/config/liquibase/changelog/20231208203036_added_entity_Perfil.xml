@@ -9,8 +9,9 @@
     <!--
         Added the entity Perfil.
     -->
-    <changeSet id="20231208203036-1" author="jhipster">
-        <createTable tableName="perfil">
+    <changeSet id="20231208203036-1" author="Majo">
+      <createSequence sequenceName="sequence_perfil_id" startValue="1000" incrementBy="1"/>
+      <createTable tableName="perfil">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>
             </column>

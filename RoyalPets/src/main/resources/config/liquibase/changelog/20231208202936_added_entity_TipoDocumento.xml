@@ -9,9 +9,10 @@
     <!--
         Added the entity TipoDocumento.
     -->
-    <changeSet id="20231208202936-1" author="jhipster">
+    <changeSet id="20231208202936-1" author="Majo">
+      <createSequence sequenceName="sequence_tipo_documento_id" startValue="1000" incrementBy="1"/>
         <createTable tableName="tipo_documento">
-            <column name="id" type="bigint">
+            <column name="id" type="serial">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
             <column name="nombre_tipo" type="varchar(30)">
