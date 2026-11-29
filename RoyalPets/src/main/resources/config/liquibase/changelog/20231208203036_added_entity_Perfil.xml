@@ -31,7 +31,7 @@
                 <constraints nullable="true" />
             </column>
             <column name="numero_documento" type="varchar(30)">
-                <constraints nullable="false" unique="true" uniqueConstraintName="ux_perfil__numero_documento" />
+                <constraints nullable="false"/>
             </column>
             <column name="user_id" type="bigint">
                 <constraints nullable="false" unique="true" uniqueConstraintName="ux_perfil__user_id" />
@@ -41,6 +41,10 @@
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
+      <addUniqueConstraint
+        tableName="perfil"
+        columnNames="tipo_documento_id, numero_documento"
+        constraintName="ux_perfil__tipo_documento_numero_documento" />
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->

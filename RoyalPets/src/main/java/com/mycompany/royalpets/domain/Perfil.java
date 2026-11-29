@@ -48,7 +48,7 @@ public class Perfil implements Serializable {
 
     @NotNull
     @Size(max = 30)
-    @Column(name = "numero_documento", length = 30, nullable = false, unique = true)
+    @Column(name = "numero_documento", length = 30, nullable = false)
     private String numeroDocumento;
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
