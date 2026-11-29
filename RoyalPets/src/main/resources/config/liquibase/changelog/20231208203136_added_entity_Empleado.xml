@@ -9,7 +9,8 @@
     <!--
         Added the entity Empleado.
     -->
-    <changeSet id="20231208203136-1" author="jhipster">
+    <changeSet id="20231208203136-1" author="Majo">
+      <createSequence sequenceName="sequence_empleado_id" startValue="1000" incrementBy="1"/>
         <createTable tableName="empleado">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>
