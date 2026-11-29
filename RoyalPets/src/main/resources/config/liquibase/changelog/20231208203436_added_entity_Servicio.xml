@@ -9,8 +9,9 @@
     <!--
         Added the entity Servicio.
     -->
-    <changeSet id="20231208203436-1" author="jhipster">
-        <createTable tableName="servicio">
+    <changeSet id="20231208203436-1" author="Majo">
+      <createSequence sequenceName="sequence_servicio_id" startValue="1000" incrementBy="1"/>
+      <createTable tableName="servicio">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
