@@ -1,0 +1,41 @@
+{
+  "annotations": {
+    "changelogDate": "20231208203336"
+  },
+  "applications": ["RoyalPets"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fechaRegistro",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "Estado",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVO (Activo),INACTIVO (Inactivo)"
+    }
+  ],
+  "name": "Cliente",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "primerNombre",
+      "otherEntityName": "perfil",
+      "relationshipName": "perfil",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "mascota",
+      "otherEntityRelationshipName": "cliente",
+      "relationshipName": "mascota",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

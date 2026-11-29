@@ -1,0 +1,183 @@
+
+application {
+  config {
+    baseName RoyalPets
+    applicationType monolith
+    packageName com.mycompany.royalpets
+    authenticationType jwt
+    databaseType sql
+    devDatabaseType postgresql
+    prodDatabaseType postgresql
+    cacheProvider no
+    buildTool maven
+    clientFramework react
+    enableTranslation false
+    nativeLanguage es
+    languages [es]
+    websocket false
+    testFrameworks [cucumber]
+    //entitySuffix false
+    jhiPrefix project
+    reactive false
+    serverPort 8080
+    searchEngine false
+    clientTheme Yeti
+    clientThemeVariant primary
+    dtoSuffix DTO
+    skipClient false
+    skipServer false
+  }
+  entities *
+}
+//Aqui pongo mis entidades
+//fin de las entidades
+
+enum Estado {
+    ACTIVO(Activo)
+    INACTIVO(Inactivo)
+}
+
+entity TipoDocumento {
+    nombreTipo String required maxlength(30) unique
+}
+
+entity Perfil {
+    telefono String required maxlength(20)
+    primerNombre String required maxlength(50)
+    segundoNombre String maxlength(50)
+    primerApellido String required maxlength(50)
+    segundoApellido String maxlength(50)
+    numeroDocumento String required maxlength(30) unique
+}
+
+entity Empleado {
+    codigoEmpleado String required maxlength(30) unique
+    cargo String required maxlength(100)
+    estado Estado required
+}
+
+entity Veterinario {
+    licenciaProfesional String required maxlength(50) unique
+    especialidad String required maxlength(50)
+    estado Estado required
+    horaInicioJornada LocalTime required
+    horaFinJornada LocalTime required
+    diasAtencion String required maxlength(50)
+    duracionCita Integer required
+}
+
+entity Cliente {
+    fechaRegistro LocalDate required
+    estado Estado required
+}
+
+relationship OneToMany {
+    TipoDocumento to Perfil{tipoDocumento(nombreTipo) required}
+}
+
+relationship OneToOne {
+    Perfil{user(login) required} to User with builtInEntity
+    Empleado{perfil(primerNombre) required} to Perfil
+    Veterinario{perfil(primerNombre) required} to Perfil
+    Cliente{perfil(primerNombre) required} to Perfil
+}
+
+entity Servicio {
+	nombre String required maxlength(100) unique
+    descripcion String required maxlength(200)
+    precio BigDecimal required
+    estado Estado required
+
+}
+
+enum Genero{
+	MACHO(Macho)
+    HEMBRA(Hembra)
+}
+
+entity Mascota {
+
+	nombre String required maxlength(20)
+    especie String required maxlength(20)
+    raza String maxlength(50)
+    peso Float required
+    urlFoto String maxlength(150)
+    fechaNacimiento LocalDate
+    genero Genero required
+}
+relationship OneToMany {
+
+	Cliente to Mascota{cliente required}
+    
+}
+
+enum EstadoAgenda {
+    PROGRAMADA(Programada)
+    ATENDIDA(Atendida)
+    CANCELADA(Cancelada)
+}
+
+entity CitaMedica {
+    fechaCita LocalDate required
+    motivoCita String required maxlength(150)
+    horaInicio LocalTime required
+    horaFin LocalTime required
+    estado EstadoAgenda required
+}
+
+entity HistorialClinico {
+    fechaCreacion Instant required
+    observaciones TextBlob
+}
+
+entity Consulta {
+    sintomas String required maxlength(200)
+    diagnostico String required maxlength(250)
+    notas String required maxlength(100)
+    fechaConsulta Instant required
+}
+
+entity Tratamiento {
+    medicina String required maxlength(150)
+    indicaciones String required maxlength(200)
+    duracion String required maxlength(100)
+    observaciones TextBlob
+}
+
+relationship OneToMany {
+    Mascota to CitaMedica{mascota(nombre) required}
+    Veterinario to CitaMedica{veterinario(licenciaProfesional) required}
+    HistorialClinico to Consulta{historialClinico(fechaCreacion) required}
+    Consulta to Tratamiento{consulta(fechaConsulta) required}
+}
+
+relationship OneToOne {
+    HistorialClinico{mascota(nombre) required} to Mascota
+    Consulta{citaMedica(fechaCita) required} to CitaMedica
+}
+
+entity CitaServicio {
+    fechaCita LocalDate required
+    horaCita LocalTime required
+    estado EstadoAgenda required
+}
+
+entity ServicioMascota {
+    fechaServicio Instant required
+    estado EstadoAgenda required
+}
+
+relationship OneToMany {
+    Mascota to CitaServicio{mascota(nombre) required}
+    Empleado to CitaServicio{empleado(codigoEmpleado) required}
+    Servicio to ServicioMascota{servicio(nombre) required}
+    CitaServicio to ServicioMascota{citaServicio(fechaCita) required}
+}
+
+
+
+// fin de mis entidades
+dto * with mapstruct
+service * with serviceImpl
+paginate * with pagination
+//search * with elasticsearch

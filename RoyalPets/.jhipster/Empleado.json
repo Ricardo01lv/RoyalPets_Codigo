@@ -1,0 +1,48 @@
+{
+  "annotations": {
+    "changelogDate": "20231208203136"
+  },
+  "applications": ["RoyalPets"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "codigoEmpleado",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength", "unique"],
+      "fieldValidateRulesMaxlength": "30"
+    },
+    {
+      "fieldName": "cargo",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "Estado",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "ACTIVO (Activo),INACTIVO (Inactivo)"
+    }
+  ],
+  "name": "Empleado",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "primerNombre",
+      "otherEntityName": "perfil",
+      "relationshipName": "perfil",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityName": "citaServicio",
+      "otherEntityRelationshipName": "empleado",
+      "relationshipName": "citaServicio",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

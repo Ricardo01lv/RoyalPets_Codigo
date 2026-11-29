@@ -1,0 +1,28 @@
+{
+  "annotations": {
+    "changelogDate": "20231208202936"
+  },
+  "applications": ["RoyalPets"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "nombreTipo",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength", "unique"],
+      "fieldValidateRulesMaxlength": "30"
+    }
+  ],
+  "name": "TipoDocumento",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "perfil",
+      "otherEntityRelationshipName": "tipoDocumento",
+      "relationshipName": "perfil",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

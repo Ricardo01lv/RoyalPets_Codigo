@@ -1,0 +1,53 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "RoyalPets",
+    "buildTool": "maven",
+    "cacheProvider": "no",
+    "clientFramework": "react",
+    "clientTheme": "Yeti",
+    "clientThemeVariant": "primary",
+    "creationTimestamp": 1702067316053,
+    "databaseType": "sql",
+    "defaultCommand": "app",
+    "devDatabaseType": "postgresql",
+    "dtoSuffix": "DTO",
+    "enableTranslation": false,
+    "entities": [
+      "TipoDocumento",
+      "Perfil",
+      "Empleado",
+      "Veterinario",
+      "Cliente",
+      "Servicio",
+      "Mascota",
+      "CitaMedica",
+      "HistorialClinico",
+      "Consulta",
+      "Tratamiento",
+      "CitaServicio",
+      "ServicioMascota"
+    ],
+    "jhiPrefix": "project",
+    "jhipsterVersion": "9.4.0",
+    "jwtSecretKey": "YmM2N2Y0ZDk2ZTc1YTdkMDllYzY5M2Y0MTg3OGZmYjE2ZGI1ZmM0ZmM5M2E3ODY0MzgzZjRjZjA3MTc4MjA2M2Y1N2M1YWY4YmFlNTcxODI3NjE5YWMxNGEwYzE3Mjg0MDRhZDA2NjExMjAwY2Q4OTA2NWJhNTdjNTMxZDA4OGU=",
+    "languages": ["es"],
+    "lastLiquibaseTimestamp": 1702068096000,
+    "monorepository": true,
+    "nativeLanguage": "es",
+    "packageName": "com.mycompany.royalpets",
+    "prodDatabaseType": "postgresql",
+    "promptValues": {
+      "nativeLanguage": "es"
+    },
+    "reactive": false,
+    "searchEngine": false,
+    "serverPort": "8080",
+    "skipClient": false,
+    "skipCommitHook": true,
+    "skipServer": false,
+    "testFrameworks": ["cucumber"],
+    "websocket": false
+  }
+}

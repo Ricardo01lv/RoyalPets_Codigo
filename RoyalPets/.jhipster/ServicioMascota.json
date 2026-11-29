@@ -1,0 +1,42 @@
+{
+  "annotations": {
+    "changelogDate": "20231208204136"
+  },
+  "applications": ["RoyalPets"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fechaServicio",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "EstadoAgenda",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PROGRAMADA (Programada),ATENDIDA (Atendida),CANCELADA (Cancelada)"
+    }
+  ],
+  "name": "ServicioMascota",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "servicio",
+      "relationshipName": "servicio",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "fechaCita",
+      "otherEntityName": "citaServicio",
+      "relationshipName": "citaServicio",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

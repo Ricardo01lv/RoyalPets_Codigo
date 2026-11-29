@@ -1,0 +1,11 @@
+id;fecha_cita;motivo_cita;hora_inicio;hora_fin;estado;mascota_id;veterinario_id
+1;2023-12-08;reword book availability;17:16:00;09:23:00;PROGRAMADA;1;1
+2;2023-12-07;thin;02:18:00;09:43:00;CANCELADA;2;2
+3;2023-12-08;or grim fall;01:38:00;14:08:00;CANCELADA;3;1
+4;2023-12-07;mixed minion;14:57:00;22:48:00;CANCELADA;4;1
+5;2023-12-08;enhance eyeglasses;13:41:00;01:43:00;PROGRAMADA;5;1
+6;2023-12-07;phooey;08:02:00;09:28:00;ATENDIDA;6;1
+7;2023-12-08;phooey;11:12:00;07:29:00;CANCELADA;7;1
+8;2023-12-08;because through because;07:34:00;03:29:00;PROGRAMADA;8;2
+9;2023-12-08;woot;13:20:00;08:21:00;PROGRAMADA;9;1
+10;2023-12-08;well why woot;08:37:00;10:53:00;PROGRAMADA;10;2

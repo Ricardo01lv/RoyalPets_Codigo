@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity Perfil.
+    -->
+    <changeSet id="20231208203036-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="user_id"
+                                 baseTableName="perfil"
+                                 constraintName="fk_perfil__user_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="project_user"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="tipo_documento_id"
+                                 baseTableName="perfil"
+                                 constraintName="fk_perfil__tipo_documento_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="tipo_documento"
+                                 />
+    </changeSet>
+</databaseChangeLog>

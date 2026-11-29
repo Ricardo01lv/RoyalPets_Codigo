@@ -1,0 +1,45 @@
+{
+  "annotations": {
+    "changelogDate": "20231208203936"
+  },
+  "applications": ["RoyalPets"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "medicina",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "150"
+    },
+    {
+      "fieldName": "indicaciones",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "200"
+    },
+    {
+      "fieldName": "duracion",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "observaciones",
+      "fieldType": "TextBlob"
+    }
+  ],
+  "name": "Tratamiento",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityField": "fechaConsulta",
+      "otherEntityName": "consulta",
+      "relationshipName": "consulta",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

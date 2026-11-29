@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "changelogDate": "20231208204036"
+  },
+  "applications": ["RoyalPets"],
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "fechaCita",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "horaCita",
+      "fieldType": "LocalTime",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "EstadoAgenda",
+      "fieldValidateRules": ["required"],
+      "fieldValues": "PROGRAMADA (Programada),ATENDIDA (Atendida),CANCELADA (Cancelada)"
+    }
+  ],
+  "name": "CitaServicio",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "servicioMascota",
+      "otherEntityRelationshipName": "citaServicio",
+      "relationshipName": "servicioMascota",
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many"
+    },
+    {
+      "otherEntityField": "nombre",
+      "otherEntityName": "mascota",
+      "relationshipName": "mascota",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "otherEntityField": "codigoEmpleado",
+      "otherEntityName": "empleado",
+      "relationshipName": "empleado",
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}
