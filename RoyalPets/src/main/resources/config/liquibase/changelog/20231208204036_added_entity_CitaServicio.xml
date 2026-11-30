@@ -9,8 +9,10 @@
     <!--
         Added the entity CitaServicio.
     -->
-    <changeSet id="20231208204036-1" author="jhipster">
-        <createTable tableName="cita_servicio">
+    <changeSet id="20231208204036-1" author="Ricardo">
+      <createSequence sequenceName="sequence_cita_servicio_id" startValue="1000" incrementBy="1"/>
+
+      <createTable tableName="cita_servicio">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
