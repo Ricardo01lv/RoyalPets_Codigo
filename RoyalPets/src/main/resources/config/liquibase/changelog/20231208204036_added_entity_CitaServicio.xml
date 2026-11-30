@@ -33,6 +33,15 @@
             </column>
             <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
         </createTable>
+      <addUniqueConstraint
+        tableName="cita_servicio"
+        columnNames="empleado_id, fecha_cita, hora_cita"
+        constraintName="ux_cita_servicio__empleado_fecha_hora" />
+
+      <addUniqueConstraint
+        tableName="cita_servicio"
+        columnNames="mascota_id, fecha_cita, hora_cita"
+        constraintName="ux_cita_servicio__mascota_fecha_hora" />
     </changeSet>
 
     <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
