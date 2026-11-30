@@ -9,8 +9,9 @@
     <!--
         Added the entity HistorialClinico.
     -->
-    <changeSet id="20231208203736-1" author="jhipster">
-        <createTable tableName="historial_clinico">
+    <changeSet id="20231208203736-1" author="Ricardo">
+      <createSequence sequenceName="sequence_historial_clinico_id" startValue="1000" incrementBy="1"/>
+      <createTable tableName="historial_clinico">
             <column name="id" type="bigint">
                 <constraints primaryKey="true" nullable="false"/>
             </column>
