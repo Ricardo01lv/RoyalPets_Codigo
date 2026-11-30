@@ -8,7 +8,7 @@
     <!--
         Added the constraints for entity Consulta.
     -->
-    <changeSet id="20231208203836-2" author="jhipster">
+    <changeSet id="20231208203836-2" author="Ricardo">
 
         <addForeignKeyConstraint baseColumnNames="cita_medica_id"
                                  baseTableName="consulta"

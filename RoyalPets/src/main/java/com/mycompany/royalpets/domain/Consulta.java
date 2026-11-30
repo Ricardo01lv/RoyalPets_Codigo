@@ -22,7 +22,7 @@ public class Consulta implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sequenceGenerator")
-    @SequenceGenerator(name = "sequenceGenerator")
+    @SequenceGenerator(name = "sequence_consulta", sequenceName = "sequence_consulta_id", allocationSize = 1, initialValue = 1000)
     @Column(name = "id")
     private Long id;
 
