@@ -21,8 +21,8 @@ public class CitaMedica implements Serializable {
     private static final long serialVersionUID = 1L;
 
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sequenceGenerator")
-    @SequenceGenerator(name = "sequenceGenerator")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sequence_cita_medica")
+    @SequenceGenerator(name = "sequence_cita_medica", sequenceName = "sequence_cita_medica_id", allocationSize = 1, initialValue = 1000)
     @Column(name = "id")
     private Long id;
 
