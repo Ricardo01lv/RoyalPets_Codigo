@@ -1,0 +1,30 @@
+{
+  "royalPetsApp": {
+    "consulta": {
+      "home": {
+        "title": "Consultas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Consulta",
+        "createOrEditLabel": "Crear o editar Consulta",
+        "notFound": "Ningún Consultas encontrado"
+      },
+      "created": "Un nuevo Consulta ha sido creado con el identificador {{ param }}",
+      "updated": "Un Consulta ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Consulta ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Consulta {{ id }}?"
+      },
+      "detail": {
+        "title": "Consulta"
+      },
+      "id": "ID",
+      "sintomas": "Sintomas",
+      "diagnostico": "Diagnostico",
+      "notas": "Notas",
+      "fechaConsulta": "Fecha Consulta",
+      "citaMedica": "Cita Medica",
+      "tratamiento": "Tratamiento",
+      "historialClinico": "Historial Clinico"
+    }
+  }
+}

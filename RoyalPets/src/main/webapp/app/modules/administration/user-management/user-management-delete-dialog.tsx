@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'react-bootstrap';
+import { Translate } from 'react-jhipster';
 import { useNavigate, useParams } from 'react-router';
 
 import { faBan, faTrash } from '@fortawesome/free-solid-svg-icons';
@@ -33,17 +34,23 @@ export const UserManagementDeleteDialog = () => {
   return (
     <Modal show onHide={handleClose}>
       <ModalHeader data-cy="userManagementDeleteDialogHeading" closeButton>
-        Confirmar operación de borrado
+        <Translate contentKey="entity.delete.title">Confirm delete operation</Translate>
       </ModalHeader>
-      <ModalBody>¿Seguro que quieres eliminar el usuario {user.login}?</ModalBody>
+      <ModalBody>
+        <Translate contentKey="userManagement.delete.question" interpolate={{ login: user.login }}>
+          Are you sure you want to delete this User?
+        </Translate>
+      </ModalBody>
       <ModalFooter>
         <Button variant="secondary" onClick={handleClose}>
           <FontAwesomeIcon icon={faBan} />
-          &nbsp; Cancelar
+          &nbsp;
+          <Translate contentKey="entity.action.cancel">Cancel</Translate>
         </Button>
         <Button variant="danger" onClick={confirmDelete} data-cy="entityConfirmDeleteButton">
           <FontAwesomeIcon icon={faTrash} />
-          &nbsp; Eliminar
+          &nbsp;
+          <Translate contentKey="entity.action.delete">Delete</Translate>
         </Button>
       </ModalFooter>
     </Modal>

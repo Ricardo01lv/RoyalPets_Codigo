@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
-import { TextFormat } from 'react-jhipster';
+import { TextFormat, Translate } from 'react-jhipster';
 import { Link, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -23,34 +23,50 @@ export const MascotaDetail = () => {
   return (
     <Row>
       <Col md="8">
-        <h2 data-cy="mascotaDetailsHeading">Mascota</h2>
+        <h2 data-cy="mascotaDetailsHeading">
+          <Translate contentKey="royalPetsApp.mascota.detail.title">Mascota</Translate>
+        </h2>
         <dl className="jh-entity-details">
           <dt>
-            <span id="id">ID</span>
+            <span id="id">
+              <Translate contentKey="global.field.id">ID</Translate>
+            </span>
           </dt>
           <dd>{mascotaEntity.id}</dd>
           <dt>
-            <span id="nombre">Nombre</span>
+            <span id="nombre">
+              <Translate contentKey="royalPetsApp.mascota.nombre">Nombre</Translate>
+            </span>
           </dt>
           <dd>{mascotaEntity.nombre}</dd>
           <dt>
-            <span id="especie">Especie</span>
+            <span id="especie">
+              <Translate contentKey="royalPetsApp.mascota.especie">Especie</Translate>
+            </span>
           </dt>
           <dd>{mascotaEntity.especie}</dd>
           <dt>
-            <span id="raza">Raza</span>
+            <span id="raza">
+              <Translate contentKey="royalPetsApp.mascota.raza">Raza</Translate>
+            </span>
           </dt>
           <dd>{mascotaEntity.raza}</dd>
           <dt>
-            <span id="peso">Peso</span>
+            <span id="peso">
+              <Translate contentKey="royalPetsApp.mascota.peso">Peso</Translate>
+            </span>
           </dt>
           <dd>{mascotaEntity.peso}</dd>
           <dt>
-            <span id="urlFoto">Url Foto</span>
+            <span id="urlFoto">
+              <Translate contentKey="royalPetsApp.mascota.urlFoto">Url Foto</Translate>
+            </span>
           </dt>
           <dd>{mascotaEntity.urlFoto}</dd>
           <dt>
-            <span id="fechaNacimiento">Fecha Nacimiento</span>
+            <span id="fechaNacimiento">
+              <Translate contentKey="royalPetsApp.mascota.fechaNacimiento">Fecha Nacimiento</Translate>
+            </span>
           </dt>
           <dd>
             {mascotaEntity.fechaNacimiento ? (
@@ -58,18 +74,28 @@ export const MascotaDetail = () => {
             ) : null}
           </dd>
           <dt>
-            <span id="genero">Genero</span>
+            <span id="genero">
+              <Translate contentKey="royalPetsApp.mascota.genero">Genero</Translate>
+            </span>
           </dt>
           <dd>{mascotaEntity.genero}</dd>
-          <dt>Cliente</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.mascota.cliente">Cliente</Translate>
+          </dt>
           <dd>{mascotaEntity.cliente ? mascotaEntity.cliente.id : ''}</dd>
         </dl>
         <Button as={Link as any} to="/mascota" replace variant="info" data-cy="entityDetailsBackButton">
-          <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
+          <FontAwesomeIcon icon="arrow-left" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.back">Back</Translate>
+          </span>
         </Button>
         &nbsp;
         <Button as={Link as any} to={`/mascota/${mascotaEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          <FontAwesomeIcon icon="pencil-alt" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.edit">Edit</Translate>
+          </span>
         </Button>
       </Col>
     </Row>

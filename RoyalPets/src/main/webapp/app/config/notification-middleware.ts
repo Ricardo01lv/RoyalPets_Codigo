@@ -1,3 +1,5 @@
+import { translate } from 'react-jhipster';
+
 import { isAxiosError } from 'axios';
 import { toast } from 'react-toastify';
 
@@ -7,10 +9,12 @@ import { isFulfilledAction, isRejectedAction } from 'app/shared/reducers/reducer
 
 type ToastMessage = {
   message?: string;
+  key?: string;
+  data?: any;
 };
 
 const addErrorAlert = (message: ToastMessage) => {
-  toast.error(message.message);
+  toast.error(message.key ? (translate(message.key, message.data) ?? message.message) : message.message);
 };
 
 const getFieldErrorsToasts = (fieldErrors: FieldErrorVM[]): ToastMessage[] =>
@@ -20,10 +24,11 @@ const getFieldErrorsToasts = (fieldErrors: FieldErrorVM[]): ToastMessage[] =>
     }
     // convert 'something[14].other[4].id' to 'something[].other[].id' so translations can be written to it
     const convertedField = fieldError.field.replace(/\[\d*\]/g, '[]');
-    const fieldName = convertedField.charAt(0).toUpperCase() + convertedField.slice(1);
-    return { message: `Error on field "${fieldName}"` };
+    const fieldName = translate(`royalPetsApp.${fieldError.objectName}.${convertedField}`);
+    return { message: `Error on field "${fieldName}"`, key: `error.${fieldError.message}`, data: { fieldName } };
   });
 
+// eslint-disable-next-line complexity
 export default () => next => action => {
   const { error, payload } = action;
 
@@ -32,8 +37,10 @@ export default () => next => action => {
    * The notification middleware serves to add success and error notifications
    */
   if (isFulfilledAction(action) && payload?.headers) {
-    const { alertMessage } = getMessageFromHeaders(payload.headers);
-    if (alertMessage) {
+    const { alertMessage, alertKey, param } = getMessageFromHeaders(payload.headers);
+    if (alertKey) {
+      toast.success(translate(alertKey, { param }));
+    } else if (alertMessage) {
       toast.success(alertMessage);
     }
   }
@@ -49,10 +56,12 @@ export default () => next => action => {
         // connection refused, server not reachable
         addErrorAlert({
           message: 'Server not reachable',
+          key: 'error.server.not.reachable',
         });
       } else if (response.status === 404) {
         addErrorAlert({
           message: 'Not found',
+          key: 'error.url.not.found',
         });
       } else {
         const { data } = response;
@@ -60,9 +69,14 @@ export default () => next => action => {
         if (problem?.fieldErrors) {
           getFieldErrorsToasts(problem.fieldErrors).forEach(message => addErrorAlert(message));
         } else {
-          const { errorMessage } = getMessageFromHeaders(response.headers ?? {});
-          if (errorMessage) {
+          const { errorMessage, errorKey, param } = getMessageFromHeaders(response.headers ?? {});
+          if (errorKey) {
+            const entityName = translate(`global.menu.entities.${param}`);
+            addErrorAlert({ key: errorKey, data: { entityName } });
+          } else if (errorMessage) {
             addErrorAlert({ message: errorMessage });
+          } else if (problem?.message) {
+            addErrorAlert({ message: problem.detail, key: problem.message });
           } else if (typeof data === 'string' && data !== '') {
             addErrorAlert({ message: data });
           } else {

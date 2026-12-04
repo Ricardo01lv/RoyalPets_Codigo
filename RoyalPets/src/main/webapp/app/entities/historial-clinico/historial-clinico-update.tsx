@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, FormText, Row } from 'react-bootstrap';
-import { ValidatedField, ValidatedForm } from 'react-jhipster';
+import { Translate, ValidatedField, ValidatedForm, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -80,7 +80,7 @@ export const HistorialClinicoUpdate = () => {
       <Row className="justify-content-center">
         <Col md="8">
           <h2 id="royalPetsApp.historialClinico.home.createOrEditLabel" data-cy="HistorialClinicoCreateUpdateHeading">
-            Crear o editar Historial Clinico
+            <Translate contentKey="royalPetsApp.historialClinico.home.createOrEditLabel">Create or edit a HistorialClinico</Translate>
           </h2>
         </Col>
       </Row>
@@ -90,26 +90,42 @@ export const HistorialClinicoUpdate = () => {
             <p>Loading...</p>
           ) : (
             <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
-              {!isNew && <ValidatedField name="id" required readOnly id="historial-clinico-id" label="ID" validate={{ required: true }} />}
+              {!isNew && (
+                <ValidatedField
+                  name="id"
+                  required
+                  readOnly
+                  id="historial-clinico-id"
+                  label={translate('global.field.id')}
+                  validate={{ required: true }}
+                />
+              )}
               <ValidatedField
-                label="Fecha Creacion"
+                label={translate('royalPetsApp.historialClinico.fechaCreacion')}
                 id="historial-clinico-fechaCreacion"
                 name="fechaCreacion"
                 data-cy="fechaCreacion"
                 type="datetime-local"
                 placeholder="YYYY-MM-DD HH:mm"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
+                  required: { value: true, message: translate('entity.validation.required') },
                 }}
               />
               <ValidatedField
-                label="Observaciones"
+                label={translate('royalPetsApp.historialClinico.observaciones')}
                 id="historial-clinico-observaciones"
                 name="observaciones"
                 data-cy="observaciones"
                 type="textarea"
               />
-              <ValidatedField id="historial-clinico-mascota" name="mascota" data-cy="mascota" label="Mascota" type="select" required>
+              <ValidatedField
+                id="historial-clinico-mascota"
+                name="mascota"
+                data-cy="mascota"
+                label={translate('royalPetsApp.historialClinico.mascota')}
+                type="select"
+                required
+              >
                 <option value="" key="0" />
                 {mascotas
                   ? mascotas.map(otherEntity => (
@@ -119,16 +135,21 @@ export const HistorialClinicoUpdate = () => {
                     ))
                   : null}
               </ValidatedField>
-              <FormText>Este campo es obligatorio.</FormText>
+              <FormText>
+                <Translate contentKey="entity.validation.required">This field is required.</Translate>
+              </FormText>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/historial-clinico" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;
-                <span className="d-none d-md-inline">Volver</span>
+                <span className="d-none d-md-inline">
+                  <Translate contentKey="entity.action.back">Back</Translate>
+                </span>
               </Button>
               &nbsp;
               <Button variant="primary" id="save-entity" data-cy="entityCreateSaveButton" type="submit" disabled={updating}>
                 <FontAwesomeIcon icon="save" />
-                &nbsp; Guardar
+                &nbsp;
+                <Translate contentKey="entity.action.save">Save</Translate>
               </Button>
             </ValidatedForm>
           )}

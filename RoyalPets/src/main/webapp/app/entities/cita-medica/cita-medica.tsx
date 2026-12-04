@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, TextFormat, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, TextFormat, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
@@ -94,14 +94,16 @@ export const CitaMedica = () => {
   return (
     <div>
       <h2 id="cita-medica-heading" data-cy="CitaMedicaHeading">
-        Cita Medicas
+        <Translate contentKey="royalPetsApp.citaMedica.home.title">Cita Medicas</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon="sync" spin={loading} />{' '}
+            <Translate contentKey="royalPetsApp.citaMedica.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="/cita-medica/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
             <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Cita Medica
+            &nbsp;
+            <Translate contentKey="royalPetsApp.citaMedica.home.createLabel">Create new Cita Medica</Translate>
           </Link>
         </div>
       </h2>
@@ -111,28 +113,33 @@ export const CitaMedica = () => {
             <thead>
               <tr>
                 <th className="hand" onClick={sort('id')}>
-                  ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+                  <Translate contentKey="royalPetsApp.citaMedica.id">ID</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
                 </th>
                 <th className="hand" onClick={sort('fechaCita')}>
-                  Fecha Cita <FontAwesomeIcon icon={getSortIconByFieldName('fechaCita')} />
+                  <Translate contentKey="royalPetsApp.citaMedica.fechaCita">Fecha Cita</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('fechaCita')} />
                 </th>
                 <th className="hand" onClick={sort('motivoCita')}>
-                  Motivo Cita <FontAwesomeIcon icon={getSortIconByFieldName('motivoCita')} />
+                  <Translate contentKey="royalPetsApp.citaMedica.motivoCita">Motivo Cita</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('motivoCita')} />
                 </th>
                 <th className="hand" onClick={sort('horaInicio')}>
-                  Hora Inicio <FontAwesomeIcon icon={getSortIconByFieldName('horaInicio')} />
+                  <Translate contentKey="royalPetsApp.citaMedica.horaInicio">Hora Inicio</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('horaInicio')} />
                 </th>
                 <th className="hand" onClick={sort('horaFin')}>
-                  Hora Fin <FontAwesomeIcon icon={getSortIconByFieldName('horaFin')} />
+                  <Translate contentKey="royalPetsApp.citaMedica.horaFin">Hora Fin</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('horaFin')} />
                 </th>
                 <th className="hand" onClick={sort('estado')}>
-                  Estado <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
+                  <Translate contentKey="royalPetsApp.citaMedica.estado">Estado</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
                 </th>
                 <th>
-                  Mascota <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.citaMedica.mascota">Mascota</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th>
-                  Veterinario <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.citaMedica.veterinario">Veterinario</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th />
               </tr>
@@ -151,7 +158,9 @@ export const CitaMedica = () => {
                   <td>{citaMedica.motivoCita}</td>
                   <td>{citaMedica.horaInicio}</td>
                   <td>{citaMedica.horaFin}</td>
-                  <td>{citaMedica.estado}</td>
+                  <td>
+                    <Translate contentKey={`royalPetsApp.EstadoAgenda.${citaMedica.estado}`} />
+                  </td>
                   <td>{citaMedica.mascota ? <Link to={`/mascota/${citaMedica.mascota.id}`}>{citaMedica.mascota.nombre}</Link> : ''}</td>
                   <td>
                     {citaMedica.veterinario ? (
@@ -163,7 +172,10 @@ export const CitaMedica = () => {
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/cita-medica/${citaMedica.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
-                        <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
+                        <FontAwesomeIcon icon="eye" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.view">View</Translate>
+                        </span>
                       </Button>
                       <Button
                         as={Link as any}
@@ -172,7 +184,10 @@ export const CitaMedica = () => {
                         size="sm"
                         data-cy="entityEditButton"
                       >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        <FontAwesomeIcon icon="pencil-alt" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.edit">Edit</Translate>
+                        </span>
                       </Button>
                       <Button
                         onClick={() =>
@@ -182,7 +197,10 @@ export const CitaMedica = () => {
                         size="sm"
                         data-cy="entityDeleteButton"
                       >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        <FontAwesomeIcon icon="trash" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.delete">Delete</Translate>
+                        </span>
                       </Button>
                     </div>
                   </td>
@@ -191,13 +209,17 @@ export const CitaMedica = () => {
             </tbody>
           </Table>
         ) : (
-          !loading && <div className="alert alert-warning">Ningún Cita Medicas encontrado</div>
+          !loading && (
+            <div className="alert alert-warning">
+              <Translate contentKey="royalPetsApp.citaMedica.home.notFound">No Cita Medicas found</Translate>
+            </div>
+          )
         )}
       </div>
       {totalItems ? (
         <div className={citaMedicaList && citaMedicaList.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} />
+            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination

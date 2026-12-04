@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
@@ -93,14 +93,16 @@ export const Empleado = () => {
   return (
     <div>
       <h2 id="empleado-heading" data-cy="EmpleadoHeading">
-        Empleados
+        <Translate contentKey="royalPetsApp.empleado.home.title">Empleados</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon="sync" spin={loading} />{' '}
+            <Translate contentKey="royalPetsApp.empleado.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="/empleado/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
             <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Empleado
+            &nbsp;
+            <Translate contentKey="royalPetsApp.empleado.home.createLabel">Create new Empleado</Translate>
           </Link>
         </div>
       </h2>
@@ -110,19 +112,22 @@ export const Empleado = () => {
             <thead>
               <tr>
                 <th className="hand" onClick={sort('id')}>
-                  ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+                  <Translate contentKey="royalPetsApp.empleado.id">ID</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
                 </th>
                 <th className="hand" onClick={sort('codigoEmpleado')}>
-                  Codigo Empleado <FontAwesomeIcon icon={getSortIconByFieldName('codigoEmpleado')} />
+                  <Translate contentKey="royalPetsApp.empleado.codigoEmpleado">Codigo Empleado</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('codigoEmpleado')} />
                 </th>
                 <th className="hand" onClick={sort('cargo')}>
-                  Cargo <FontAwesomeIcon icon={getSortIconByFieldName('cargo')} />
+                  <Translate contentKey="royalPetsApp.empleado.cargo">Cargo</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('cargo')} />
                 </th>
                 <th className="hand" onClick={sort('estado')}>
-                  Estado <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
+                  <Translate contentKey="royalPetsApp.empleado.estado">Estado</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
                 </th>
                 <th>
-                  Perfil <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.empleado.perfil">Perfil</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th />
               </tr>
@@ -137,12 +142,17 @@ export const Empleado = () => {
                   </td>
                   <td>{empleado.codigoEmpleado}</td>
                   <td>{empleado.cargo}</td>
-                  <td>{empleado.estado}</td>
+                  <td>
+                    <Translate contentKey={`royalPetsApp.Estado.${empleado.estado}`} />
+                  </td>
                   <td>{empleado.perfil ? <Link to={`/perfil/${empleado.perfil.id}`}>{empleado.perfil.primerNombre}</Link> : ''}</td>
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/empleado/${empleado.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
-                        <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
+                        <FontAwesomeIcon icon="eye" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.view">View</Translate>
+                        </span>
                       </Button>
                       <Button
                         as={Link as any}
@@ -151,7 +161,10 @@ export const Empleado = () => {
                         size="sm"
                         data-cy="entityEditButton"
                       >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        <FontAwesomeIcon icon="pencil-alt" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.edit">Edit</Translate>
+                        </span>
                       </Button>
                       <Button
                         onClick={() =>
@@ -161,7 +174,10 @@ export const Empleado = () => {
                         size="sm"
                         data-cy="entityDeleteButton"
                       >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        <FontAwesomeIcon icon="trash" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.delete">Delete</Translate>
+                        </span>
                       </Button>
                     </div>
                   </td>
@@ -170,13 +186,17 @@ export const Empleado = () => {
             </tbody>
           </Table>
         ) : (
-          !loading && <div className="alert alert-warning">Ningún Empleados encontrado</div>
+          !loading && (
+            <div className="alert alert-warning">
+              <Translate contentKey="royalPetsApp.empleado.home.notFound">No Empleados found</Translate>
+            </div>
+          )
         )}
       </div>
       {totalItems ? (
         <div className={empleadoList && empleadoList.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} />
+            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination

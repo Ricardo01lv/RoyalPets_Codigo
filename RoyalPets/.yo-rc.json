@@ -13,7 +13,7 @@
     "defaultCommand": "app",
     "devDatabaseType": "postgresql",
     "dtoSuffix": "DTO",
-    "enableTranslation": false,
+    "enableTranslation": true,
     "entities": [
       "TipoDocumento",
       "Perfil",

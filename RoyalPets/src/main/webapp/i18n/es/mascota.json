@@ -1,0 +1,34 @@
+{
+  "royalPetsApp": {
+    "mascota": {
+      "home": {
+        "title": "Mascotas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Mascota",
+        "createOrEditLabel": "Crear o editar Mascota",
+        "notFound": "Ningún Mascotas encontrado"
+      },
+      "created": "Un nuevo Mascota ha sido creado con el identificador {{ param }}",
+      "updated": "Un Mascota ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Mascota ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Mascota {{ id }}?"
+      },
+      "detail": {
+        "title": "Mascota"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "especie": "Especie",
+      "raza": "Raza",
+      "peso": "Peso",
+      "urlFoto": "Url Foto",
+      "fechaNacimiento": "Fecha Nacimiento",
+      "genero": "Genero",
+      "citaMedica": "Cita Medica",
+      "citaServicio": "Cita Servicio",
+      "cliente": "Cliente",
+      "historialClinico": "Historial Clinico"
+    }
+  }
+}

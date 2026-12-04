@@ -1,0 +1,9 @@
+{
+  "royalPetsApp": {
+    "Estado": {
+      "null": "",
+      "ACTIVO": "Activo",
+      "INACTIVO": "Inactivo"
+    }
+  }
+}

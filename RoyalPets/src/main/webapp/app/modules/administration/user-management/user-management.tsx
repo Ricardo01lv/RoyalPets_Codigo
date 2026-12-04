@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Badge, Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, TextFormat, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, TextFormat, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faEye, faPencilAlt, faPlus, faSort, faSortDown, faSortUp, faSync, faTrash } from '@fortawesome/free-solid-svg-icons';
@@ -98,13 +98,14 @@ export const UserManagement = () => {
   return (
     <div>
       <h2 id="user-management-page-heading" data-cy="UserManagementHeading">
-        Usuarios
+        <Translate contentKey="userManagement.home.title">Users</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon={faSync} spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon={faSync} spin={loading} />{' '}
+            <Translate contentKey="userManagement.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="new" className="btn btn-primary jh-create-entity" data-cy="entityCreateButton">
-            <FontAwesomeIcon icon={faPlus} /> Crear un nuevo usuario
+            <FontAwesomeIcon icon={faPlus} /> <Translate contentKey="userManagement.home.createLabel">Create a new user</Translate>
           </Link>
         </div>
       </h2>
@@ -112,24 +113,33 @@ export const UserManagement = () => {
         <thead>
           <tr>
             <th className="hand" onClick={sort('id')}>
-              ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+              <Translate contentKey="global.field.id">ID</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
             </th>
             <th className="hand" onClick={sort('login')}>
-              Login <FontAwesomeIcon icon={getSortIconByFieldName('login')} />
+              <Translate contentKey="userManagement.login">Login</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('login')} />
             </th>
             <th className="hand" onClick={sort('email')}>
-              Email <FontAwesomeIcon icon={getSortIconByFieldName('email')} />
+              <Translate contentKey="userManagement.email">Email</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('email')} />
             </th>
             <th />
-            <th>Perfiles</th>
+            <th className="hand" onClick={sort('langKey')}>
+              <Translate contentKey="userManagement.langKey">Lang Key</Translate>{' '}
+              <FontAwesomeIcon icon={getSortIconByFieldName('langKey')} />
+            </th>
+            <th>
+              <Translate contentKey="userManagement.profiles">Profiles</Translate>
+            </th>
             <th className="hand" onClick={sort('createdDate')}>
-              Fecha de creación <FontAwesomeIcon icon={getSortIconByFieldName('createdDate')} />
+              <Translate contentKey="userManagement.createdDate">Created Date</Translate>{' '}
+              <FontAwesomeIcon icon={getSortIconByFieldName('createdDate')} />
             </th>
             <th className="hand" onClick={sort('lastModifiedBy')}>
-              Modificado por <FontAwesomeIcon icon={getSortIconByFieldName('lastModifiedBy')} />
+              <Translate contentKey="userManagement.lastModifiedBy">Last Modified By</Translate>{' '}
+              <FontAwesomeIcon icon={getSortIconByFieldName('lastModifiedBy')} />
             </th>
             <th id="modified-date-sort" className="hand" onClick={sort('lastModifiedDate')}>
-              Fecha de modificación <FontAwesomeIcon icon={getSortIconByFieldName('lastModifiedDate')} />
+              <Translate contentKey="userManagement.lastModifiedDate">Last Modified Date</Translate>{' '}
+              <FontAwesomeIcon icon={getSortIconByFieldName('lastModifiedDate')} />
             </th>
             <th />
           </tr>
@@ -147,14 +157,15 @@ export const UserManagement = () => {
               <td>
                 {user.activated ? (
                   <Button variant="success" onClick={toggleActive(user)}>
-                    Activado
+                    <Translate contentKey="userManagement.activated">Activated</Translate>
                   </Button>
                 ) : (
                   <Button variant="danger" onClick={toggleActive(user)}>
-                    Desactivado
+                    <Translate contentKey="userManagement.deactivated">Deactivated</Translate>
                   </Button>
                 )}
               </td>
+              <td>{user.langKey}</td>
               <td>
                 {user.authorities?.map((authority, j) => (
                   <div key={`user-auth-${i}-${j}`}>
@@ -170,10 +181,16 @@ export const UserManagement = () => {
               <td className="text-end">
                 <div className="btn-group flex-btn-group-container">
                   <Button as={Link as any} to={user.login} variant="info" size="sm" data-cy="entityDetailsButton">
-                    <FontAwesomeIcon icon={faEye} /> <span className="d-none d-md-inline">Vista</span>
+                    <FontAwesomeIcon icon={faEye} />{' '}
+                    <span className="d-none d-md-inline">
+                      <Translate contentKey="entity.action.view">View</Translate>
+                    </span>
                   </Button>
                   <Button as={Link as any} to={`${user.login}/edit`} variant="primary" size="sm" data-cy="entityEditButton">
-                    <FontAwesomeIcon icon={faPencilAlt} /> <span className="d-none d-md-inline">Editar</span>
+                    <FontAwesomeIcon icon={faPencilAlt} />{' '}
+                    <span className="d-none d-md-inline">
+                      <Translate contentKey="entity.action.edit">Edit</Translate>
+                    </span>
                   </Button>
                   <Button
                     as={Link as any}
@@ -183,7 +200,10 @@ export const UserManagement = () => {
                     disabled={account.login === user.login}
                     data-cy="entityDeleteButton"
                   >
-                    <FontAwesomeIcon icon={faTrash} /> <span className="d-none d-md-inline">Eliminar</span>
+                    <FontAwesomeIcon icon={faTrash} />{' '}
+                    <span className="d-none d-md-inline">
+                      <Translate contentKey="entity.action.delete">Delete</Translate>
+                    </span>
                   </Button>
                 </div>
               </td>
@@ -194,7 +214,7 @@ export const UserManagement = () => {
       {totalItems && (
         <div className={users?.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={pagination.activePage} total={totalItems} itemsPerPage={pagination.itemsPerPage} />
+            <JhiItemCount page={pagination.activePage} total={totalItems} itemsPerPage={pagination.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination

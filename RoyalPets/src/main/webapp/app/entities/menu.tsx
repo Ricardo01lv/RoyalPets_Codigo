@@ -1,4 +1,5 @@
 import React from 'react';
+import { Translate } from 'react-jhipster';
 
 import MenuItem from 'app/shared/layout/menus/menu-item';
 
@@ -7,43 +8,43 @@ const EntitiesMenu = () => {
     <>
       {/* prettier-ignore */}
       <MenuItem icon="asterisk" to="/tipo-documento">
-        Tipo Documento
+        <Translate contentKey="global.menu.entities.tipoDocumento" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/perfil">
-        Perfil
+        <Translate contentKey="global.menu.entities.perfil" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/empleado">
-        Empleado
+        <Translate contentKey="global.menu.entities.empleado" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/veterinario">
-        Veterinario
+        <Translate contentKey="global.menu.entities.veterinario" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/cliente">
-        Cliente
+        <Translate contentKey="global.menu.entities.cliente" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/servicio">
-        Servicio
+        <Translate contentKey="global.menu.entities.servicio" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/mascota">
-        Mascota
+        <Translate contentKey="global.menu.entities.mascota" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/cita-medica">
-        Cita Medica
+        <Translate contentKey="global.menu.entities.citaMedica" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/historial-clinico">
-        Historial Clinico
+        <Translate contentKey="global.menu.entities.historialClinico" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/consulta">
-        Consulta
+        <Translate contentKey="global.menu.entities.consulta" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/tratamiento">
-        Tratamiento
+        <Translate contentKey="global.menu.entities.tratamiento" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/cita-servicio">
-        Cita Servicio
+        <Translate contentKey="global.menu.entities.citaServicio" />
       </MenuItem>
       <MenuItem icon="asterisk" to="/servicio-mascota">
-        Servicio Mascota
+        <Translate contentKey="global.menu.entities.servicioMascota" />
       </MenuItem>
       {/* jhipster-needle-add-entity-to-menu - JHipster will add entities to the menu here */}
     </>

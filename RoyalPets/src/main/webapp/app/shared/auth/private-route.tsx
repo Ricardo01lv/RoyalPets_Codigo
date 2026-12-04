@@ -1,4 +1,5 @@
 import React from 'react';
+import { Translate } from 'react-jhipster';
 import { Navigate, PathRouteProps, useLocation } from 'react-router';
 
 import { useAppSelector } from 'app/config/store';
@@ -31,7 +32,9 @@ const PrivateRoute = ({ children, hasAnyAuthorities = [], ...rest }: IOwnProps) 
 
     return (
       <div className="insufficient-authority">
-        <div className="alert alert-danger">No tiene permisos para acceder a la página.</div>
+        <div className="alert alert-danger">
+          <Translate contentKey="error.http.403">You are not authorized to access this page.</Translate>
+        </div>
       </div>
     );
   }

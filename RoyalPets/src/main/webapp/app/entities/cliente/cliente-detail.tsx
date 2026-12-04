@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
-import { TextFormat } from 'react-jhipster';
+import { TextFormat, Translate } from 'react-jhipster';
 import { Link, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -23,14 +23,20 @@ export const ClienteDetail = () => {
   return (
     <Row>
       <Col md="8">
-        <h2 data-cy="clienteDetailsHeading">Cliente</h2>
+        <h2 data-cy="clienteDetailsHeading">
+          <Translate contentKey="royalPetsApp.cliente.detail.title">Cliente</Translate>
+        </h2>
         <dl className="jh-entity-details">
           <dt>
-            <span id="id">ID</span>
+            <span id="id">
+              <Translate contentKey="global.field.id">ID</Translate>
+            </span>
           </dt>
           <dd>{clienteEntity.id}</dd>
           <dt>
-            <span id="fechaRegistro">Fecha Registro</span>
+            <span id="fechaRegistro">
+              <Translate contentKey="royalPetsApp.cliente.fechaRegistro">Fecha Registro</Translate>
+            </span>
           </dt>
           <dd>
             {clienteEntity.fechaRegistro ? (
@@ -38,18 +44,28 @@ export const ClienteDetail = () => {
             ) : null}
           </dd>
           <dt>
-            <span id="estado">Estado</span>
+            <span id="estado">
+              <Translate contentKey="royalPetsApp.cliente.estado">Estado</Translate>
+            </span>
           </dt>
           <dd>{clienteEntity.estado}</dd>
-          <dt>Perfil</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.cliente.perfil">Perfil</Translate>
+          </dt>
           <dd>{clienteEntity.perfil ? clienteEntity.perfil.primerNombre : ''}</dd>
         </dl>
         <Button as={Link as any} to="/cliente" replace variant="info" data-cy="entityDetailsBackButton">
-          <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
+          <FontAwesomeIcon icon="arrow-left" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.back">Back</Translate>
+          </span>
         </Button>
         &nbsp;
         <Button as={Link as any} to={`/cliente/${clienteEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          <FontAwesomeIcon icon="pencil-alt" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.edit">Edit</Translate>
+          </span>
         </Button>
       </Col>
     </Row>

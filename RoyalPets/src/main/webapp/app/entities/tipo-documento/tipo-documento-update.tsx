@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
-import { ValidatedField, ValidatedForm } from 'react-jhipster';
+import { Translate, ValidatedField, ValidatedForm, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -69,7 +69,7 @@ export const TipoDocumentoUpdate = () => {
       <Row className="justify-content-center">
         <Col md="8">
           <h2 id="royalPetsApp.tipoDocumento.home.createOrEditLabel" data-cy="TipoDocumentoCreateUpdateHeading">
-            Crear o editar Tipo Documento
+            <Translate contentKey="royalPetsApp.tipoDocumento.home.createOrEditLabel">Create or edit a TipoDocumento</Translate>
           </h2>
         </Col>
       </Row>
@@ -79,27 +79,39 @@ export const TipoDocumentoUpdate = () => {
             <p>Loading...</p>
           ) : (
             <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
-              {!isNew && <ValidatedField name="id" required readOnly id="tipo-documento-id" label="ID" validate={{ required: true }} />}
+              {!isNew && (
+                <ValidatedField
+                  name="id"
+                  required
+                  readOnly
+                  id="tipo-documento-id"
+                  label={translate('global.field.id')}
+                  validate={{ required: true }}
+                />
+              )}
               <ValidatedField
-                label="Nombre Tipo"
+                label={translate('royalPetsApp.tipoDocumento.nombreTipo')}
                 id="tipo-documento-nombreTipo"
                 name="nombreTipo"
                 data-cy="nombreTipo"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 30, message: 'Este campo no puede superar más de 30 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 30, message: translate('entity.validation.maxlength', { max: 30 }) },
                 }}
               />
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/tipo-documento" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;
-                <span className="d-none d-md-inline">Volver</span>
+                <span className="d-none d-md-inline">
+                  <Translate contentKey="entity.action.back">Back</Translate>
+                </span>
               </Button>
               &nbsp;
               <Button variant="primary" id="save-entity" data-cy="entityCreateSaveButton" type="submit" disabled={updating}>
                 <FontAwesomeIcon icon="save" />
-                &nbsp; Guardar
+                &nbsp;
+                <Translate contentKey="entity.action.save">Save</Translate>
               </Button>
             </ValidatedForm>
           )}

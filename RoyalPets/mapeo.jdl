@@ -11,7 +11,7 @@ application {
     cacheProvider no
     buildTool maven
     clientFramework react
-    enableTranslation false
+    enableTranslation true
     nativeLanguage es
     languages [es]
     websocket false
@@ -108,7 +108,7 @@ entity Mascota {
 relationship OneToMany {
 
 	Cliente to Mascota{cliente required}
-    
+
 }
 
 enum EstadoAgenda {

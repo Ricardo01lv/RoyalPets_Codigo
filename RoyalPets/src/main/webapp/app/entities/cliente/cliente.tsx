@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, TextFormat, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, TextFormat, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
@@ -94,14 +94,16 @@ export const Cliente = () => {
   return (
     <div>
       <h2 id="cliente-heading" data-cy="ClienteHeading">
-        Clientes
+        <Translate contentKey="royalPetsApp.cliente.home.title">Clientes</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon="sync" spin={loading} />{' '}
+            <Translate contentKey="royalPetsApp.cliente.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="/cliente/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
             <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Cliente
+            &nbsp;
+            <Translate contentKey="royalPetsApp.cliente.home.createLabel">Create new Cliente</Translate>
           </Link>
         </div>
       </h2>
@@ -111,16 +113,18 @@ export const Cliente = () => {
             <thead>
               <tr>
                 <th className="hand" onClick={sort('id')}>
-                  ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+                  <Translate contentKey="royalPetsApp.cliente.id">ID</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
                 </th>
                 <th className="hand" onClick={sort('fechaRegistro')}>
-                  Fecha Registro <FontAwesomeIcon icon={getSortIconByFieldName('fechaRegistro')} />
+                  <Translate contentKey="royalPetsApp.cliente.fechaRegistro">Fecha Registro</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('fechaRegistro')} />
                 </th>
                 <th className="hand" onClick={sort('estado')}>
-                  Estado <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
+                  <Translate contentKey="royalPetsApp.cliente.estado">Estado</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
                 </th>
                 <th>
-                  Perfil <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.cliente.perfil">Perfil</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th />
               </tr>
@@ -136,12 +140,17 @@ export const Cliente = () => {
                   <td>
                     {cliente.fechaRegistro ? <TextFormat type="date" value={cliente.fechaRegistro} format={APP_LOCAL_DATE_FORMAT} /> : null}
                   </td>
-                  <td>{cliente.estado}</td>
+                  <td>
+                    <Translate contentKey={`royalPetsApp.Estado.${cliente.estado}`} />
+                  </td>
                   <td>{cliente.perfil ? <Link to={`/perfil/${cliente.perfil.id}`}>{cliente.perfil.primerNombre}</Link> : ''}</td>
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/cliente/${cliente.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
-                        <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
+                        <FontAwesomeIcon icon="eye" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.view">View</Translate>
+                        </span>
                       </Button>
                       <Button
                         as={Link as any}
@@ -150,7 +159,10 @@ export const Cliente = () => {
                         size="sm"
                         data-cy="entityEditButton"
                       >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        <FontAwesomeIcon icon="pencil-alt" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.edit">Edit</Translate>
+                        </span>
                       </Button>
                       <Button
                         onClick={() =>
@@ -160,7 +172,10 @@ export const Cliente = () => {
                         size="sm"
                         data-cy="entityDeleteButton"
                       >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        <FontAwesomeIcon icon="trash" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.delete">Delete</Translate>
+                        </span>
                       </Button>
                     </div>
                   </td>
@@ -169,13 +184,17 @@ export const Cliente = () => {
             </tbody>
           </Table>
         ) : (
-          !loading && <div className="alert alert-warning">Ningún Clientes encontrado</div>
+          !loading && (
+            <div className="alert alert-warning">
+              <Translate contentKey="royalPetsApp.cliente.home.notFound">No Clientes found</Translate>
+            </div>
+          )
         )}
       </div>
       {totalItems ? (
         <div className={clienteList && clienteList.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} />
+            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination

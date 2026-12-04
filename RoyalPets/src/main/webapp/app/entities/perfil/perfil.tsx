@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
@@ -93,14 +93,16 @@ export const Perfil = () => {
   return (
     <div>
       <h2 id="perfil-heading" data-cy="PerfilHeading">
-        Perfils
+        <Translate contentKey="royalPetsApp.perfil.home.title">Perfils</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon="sync" spin={loading} />{' '}
+            <Translate contentKey="royalPetsApp.perfil.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="/perfil/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
             <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Perfil
+            &nbsp;
+            <Translate contentKey="royalPetsApp.perfil.home.createLabel">Create new Perfil</Translate>
           </Link>
         </div>
       </h2>
@@ -110,31 +112,37 @@ export const Perfil = () => {
             <thead>
               <tr>
                 <th className="hand" onClick={sort('id')}>
-                  ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+                  <Translate contentKey="royalPetsApp.perfil.id">ID</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
                 </th>
                 <th className="hand" onClick={sort('telefono')}>
-                  Telefono <FontAwesomeIcon icon={getSortIconByFieldName('telefono')} />
+                  <Translate contentKey="royalPetsApp.perfil.telefono">Telefono</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('telefono')} />
                 </th>
                 <th className="hand" onClick={sort('primerNombre')}>
-                  Primer Nombre <FontAwesomeIcon icon={getSortIconByFieldName('primerNombre')} />
+                  <Translate contentKey="royalPetsApp.perfil.primerNombre">Primer Nombre</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('primerNombre')} />
                 </th>
                 <th className="hand" onClick={sort('segundoNombre')}>
-                  Segundo Nombre <FontAwesomeIcon icon={getSortIconByFieldName('segundoNombre')} />
+                  <Translate contentKey="royalPetsApp.perfil.segundoNombre">Segundo Nombre</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('segundoNombre')} />
                 </th>
                 <th className="hand" onClick={sort('primerApellido')}>
-                  Primer Apellido <FontAwesomeIcon icon={getSortIconByFieldName('primerApellido')} />
+                  <Translate contentKey="royalPetsApp.perfil.primerApellido">Primer Apellido</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('primerApellido')} />
                 </th>
                 <th className="hand" onClick={sort('segundoApellido')}>
-                  Segundo Apellido <FontAwesomeIcon icon={getSortIconByFieldName('segundoApellido')} />
+                  <Translate contentKey="royalPetsApp.perfil.segundoApellido">Segundo Apellido</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('segundoApellido')} />
                 </th>
                 <th className="hand" onClick={sort('numeroDocumento')}>
-                  Numero Documento <FontAwesomeIcon icon={getSortIconByFieldName('numeroDocumento')} />
+                  <Translate contentKey="royalPetsApp.perfil.numeroDocumento">Numero Documento</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('numeroDocumento')} />
                 </th>
                 <th>
-                  User <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.perfil.user">User</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th>
-                  Tipo Documento <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.perfil.tipoDocumento">Tipo Documento</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th />
               </tr>
@@ -164,7 +172,10 @@ export const Perfil = () => {
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/perfil/${perfil.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
-                        <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
+                        <FontAwesomeIcon icon="eye" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.view">View</Translate>
+                        </span>
                       </Button>
                       <Button
                         as={Link as any}
@@ -173,7 +184,10 @@ export const Perfil = () => {
                         size="sm"
                         data-cy="entityEditButton"
                       >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        <FontAwesomeIcon icon="pencil-alt" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.edit">Edit</Translate>
+                        </span>
                       </Button>
                       <Button
                         onClick={() =>
@@ -183,7 +197,10 @@ export const Perfil = () => {
                         size="sm"
                         data-cy="entityDeleteButton"
                       >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        <FontAwesomeIcon icon="trash" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.delete">Delete</Translate>
+                        </span>
                       </Button>
                     </div>
                   </td>
@@ -192,13 +209,17 @@ export const Perfil = () => {
             </tbody>
           </Table>
         ) : (
-          !loading && <div className="alert alert-warning">Ningún Perfils encontrado</div>
+          !loading && (
+            <div className="alert alert-warning">
+              <Translate contentKey="royalPetsApp.perfil.home.notFound">No Perfils found</Translate>
+            </div>
+          )
         )}
       </div>
       {totalItems ? (
         <div className={perfilList && perfilList.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} />
+            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination

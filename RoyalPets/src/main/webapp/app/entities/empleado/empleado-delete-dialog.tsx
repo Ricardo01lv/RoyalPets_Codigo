@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Modal, ModalBody, ModalFooter, ModalHeader } from 'react-bootstrap';
+import { Translate } from 'react-jhipster';
 import { useLocation, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -42,17 +43,23 @@ export const EmpleadoDeleteDialog = () => {
   return (
     <Modal show onHide={handleClose}>
       <ModalHeader data-cy="empleadoDeleteDialogHeading" closeButton>
-        Confirmar operación de borrado
+        <Translate contentKey="entity.delete.title">Confirm delete operation</Translate>
       </ModalHeader>
-      <ModalBody id="royalPetsApp.empleado.delete.question">¿Seguro que quiere eliminar Empleado {empleadoEntity.id}?</ModalBody>
+      <ModalBody id="royalPetsApp.empleado.delete.question">
+        <Translate contentKey="royalPetsApp.empleado.delete.question" interpolate={{ id: empleadoEntity.id }}>
+          Are you sure you want to delete this Empleado?
+        </Translate>
+      </ModalBody>
       <ModalFooter>
         <Button variant="secondary" onClick={handleClose}>
           <FontAwesomeIcon icon="ban" />
-          &nbsp; Cancelar
+          &nbsp;
+          <Translate contentKey="entity.action.cancel">Cancel</Translate>
         </Button>
         <Button id="project-confirm-delete-empleado" data-cy="entityConfirmDeleteButton" variant="danger" onClick={confirmDelete}>
           <FontAwesomeIcon icon="trash" />
-          &nbsp; Eliminar
+          &nbsp;
+          <Translate contentKey="entity.action.delete">Delete</Translate>
         </Button>
       </ModalFooter>
     </Modal>

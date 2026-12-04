@@ -1,5 +1,6 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import React from 'react';
+import { TranslatorContext } from 'react-jhipster';
 import { MemoryRouter, Route, Routes } from 'react-router';
 
 import { configureStore } from '@reduxjs/toolkit';
@@ -13,6 +14,12 @@ import PrivateRoute, { hasAnyAuthority } from './private-route';
 const TestComp = () => <div>Test</div>;
 
 describe('private-route component', () => {
+  beforeAll(() => {
+    TranslatorContext.registerTranslations('es', {
+      'error.http.403': 'You are not authorized to access this page.',
+    });
+  });
+
   const wrapper = (Elem: React.JSX.Element, authentication) => {
     const store = configureStore({
       reducer: {

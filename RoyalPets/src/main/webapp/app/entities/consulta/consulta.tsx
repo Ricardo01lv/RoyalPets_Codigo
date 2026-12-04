@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, TextFormat, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, TextFormat, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
@@ -94,14 +94,16 @@ export const Consulta = () => {
   return (
     <div>
       <h2 id="consulta-heading" data-cy="ConsultaHeading">
-        Consultas
+        <Translate contentKey="royalPetsApp.consulta.home.title">Consultas</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon="sync" spin={loading} />{' '}
+            <Translate contentKey="royalPetsApp.consulta.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="/consulta/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
             <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Consulta
+            &nbsp;
+            <Translate contentKey="royalPetsApp.consulta.home.createLabel">Create new Consulta</Translate>
           </Link>
         </div>
       </h2>
@@ -111,25 +113,30 @@ export const Consulta = () => {
             <thead>
               <tr>
                 <th className="hand" onClick={sort('id')}>
-                  ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+                  <Translate contentKey="royalPetsApp.consulta.id">ID</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
                 </th>
                 <th className="hand" onClick={sort('sintomas')}>
-                  Sintomas <FontAwesomeIcon icon={getSortIconByFieldName('sintomas')} />
+                  <Translate contentKey="royalPetsApp.consulta.sintomas">Sintomas</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('sintomas')} />
                 </th>
                 <th className="hand" onClick={sort('diagnostico')}>
-                  Diagnostico <FontAwesomeIcon icon={getSortIconByFieldName('diagnostico')} />
+                  <Translate contentKey="royalPetsApp.consulta.diagnostico">Diagnostico</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('diagnostico')} />
                 </th>
                 <th className="hand" onClick={sort('notas')}>
-                  Notas <FontAwesomeIcon icon={getSortIconByFieldName('notas')} />
+                  <Translate contentKey="royalPetsApp.consulta.notas">Notas</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('notas')} />
                 </th>
                 <th className="hand" onClick={sort('fechaConsulta')}>
-                  Fecha Consulta <FontAwesomeIcon icon={getSortIconByFieldName('fechaConsulta')} />
+                  <Translate contentKey="royalPetsApp.consulta.fechaConsulta">Fecha Consulta</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('fechaConsulta')} />
                 </th>
                 <th>
-                  Cita Medica <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.consulta.citaMedica">Cita Medica</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th>
-                  Historial Clinico <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.consulta.historialClinico">Historial Clinico</Translate>{' '}
+                  <FontAwesomeIcon icon="sort" />
                 </th>
                 <th />
               </tr>
@@ -161,7 +168,10 @@ export const Consulta = () => {
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/consulta/${consulta.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
-                        <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
+                        <FontAwesomeIcon icon="eye" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.view">View</Translate>
+                        </span>
                       </Button>
                       <Button
                         as={Link as any}
@@ -170,7 +180,10 @@ export const Consulta = () => {
                         size="sm"
                         data-cy="entityEditButton"
                       >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        <FontAwesomeIcon icon="pencil-alt" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.edit">Edit</Translate>
+                        </span>
                       </Button>
                       <Button
                         onClick={() =>
@@ -180,7 +193,10 @@ export const Consulta = () => {
                         size="sm"
                         data-cy="entityDeleteButton"
                       >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        <FontAwesomeIcon icon="trash" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.delete">Delete</Translate>
+                        </span>
                       </Button>
                     </div>
                   </td>
@@ -189,13 +205,17 @@ export const Consulta = () => {
             </tbody>
           </Table>
         ) : (
-          !loading && <div className="alert alert-warning">Ningún Consultas encontrado</div>
+          !loading && (
+            <div className="alert alert-warning">
+              <Translate contentKey="royalPetsApp.consulta.home.notFound">No Consultas found</Translate>
+            </div>
+          )
         )}
       </div>
       {totalItems ? (
         <div className={consultaList && consultaList.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} />
+            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination

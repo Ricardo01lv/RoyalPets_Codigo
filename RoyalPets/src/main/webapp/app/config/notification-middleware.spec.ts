@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TranslatorContext } from 'react-jhipster';
 
 import { configureStore } from '@reduxjs/toolkit';
 import { toast } from 'react-toastify';
@@ -170,6 +171,10 @@ describe('Notification Middleware', () => {
       middleware: getDefaultMiddleware => getDefaultMiddleware().concat(notificationMiddleware),
     });
 
+  beforeAll(() => {
+    TranslatorContext.registerTranslations('es', {});
+  });
+
   beforeEach(() => {
     store = makeStore();
     vi.clearAllMocks();
@@ -204,17 +209,17 @@ describe('Notification Middleware', () => {
 
   it('should trigger an error toast message and return error for 400 response code', () => {
     expect(store.dispatch(VALIDATION_ERROR).error.response.data.message).toEqual('error.validation');
-    expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('Error on field "MinField"'));
+    expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('error.Size'));
   });
 
   it('should trigger an error toast message and return error for 404 response code', () => {
     expect(store.dispatch(NOT_FOUND_ERROR).error.response.data.message).toEqual('Not found');
-    expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('Not found'));
+    expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('error.url.not.found'));
   });
 
   it('should trigger an error toast message and return error for 0 response code', () => {
     expect(store.dispatch(NO_SERVER_ERROR).error.response.status).toEqual(0);
-    expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('Server not reachable'));
+    expect(toast.error).toHaveBeenCalledWith(expect.stringContaining('error.server.not.reachable'));
   });
 
   it('should trigger an error toast message and return error for headers containing errors', () => {

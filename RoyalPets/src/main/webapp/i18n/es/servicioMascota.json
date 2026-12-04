@@ -1,0 +1,27 @@
+{
+  "royalPetsApp": {
+    "servicioMascota": {
+      "home": {
+        "title": "Servicio Mascotas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Servicio Mascota",
+        "createOrEditLabel": "Crear o editar Servicio Mascota",
+        "notFound": "Ningún Servicio Mascotas encontrado"
+      },
+      "created": "Un nuevo Servicio Mascota ha sido creado con el identificador {{ param }}",
+      "updated": "Un Servicio Mascota ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Servicio Mascota ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Servicio Mascota {{ id }}?"
+      },
+      "detail": {
+        "title": "Servicio Mascota"
+      },
+      "id": "ID",
+      "fechaServicio": "Fecha Servicio",
+      "estado": "Estado",
+      "servicio": "Servicio",
+      "citaServicio": "Cita Servicio"
+    }
+  }
+}

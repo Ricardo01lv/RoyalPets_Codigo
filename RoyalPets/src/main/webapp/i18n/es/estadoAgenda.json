@@ -1,0 +1,10 @@
+{
+  "royalPetsApp": {
+    "EstadoAgenda": {
+      "null": "",
+      "PROGRAMADA": "Programada",
+      "ATENDIDA": "Atendida",
+      "CANCELADA": "Cancelada"
+    }
+  }
+}

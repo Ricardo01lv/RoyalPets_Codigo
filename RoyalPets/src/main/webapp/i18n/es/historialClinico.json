@@ -1,0 +1,27 @@
+{
+  "royalPetsApp": {
+    "historialClinico": {
+      "home": {
+        "title": "Historial Clinicos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Historial Clinico",
+        "createOrEditLabel": "Crear o editar Historial Clinico",
+        "notFound": "Ningún Historial Clinicos encontrado"
+      },
+      "created": "Un nuevo Historial Clinico ha sido creado con el identificador {{ param }}",
+      "updated": "Un Historial Clinico ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Historial Clinico ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Historial Clinico {{ id }}?"
+      },
+      "detail": {
+        "title": "Historial Clinico"
+      },
+      "id": "ID",
+      "fechaCreacion": "Fecha Creacion",
+      "observaciones": "Observaciones",
+      "mascota": "Mascota",
+      "consulta": "Consulta"
+    }
+  }
+}

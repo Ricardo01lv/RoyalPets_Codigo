@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, FormText, Row } from 'react-bootstrap';
-import { ValidatedField, ValidatedForm } from 'react-jhipster';
+import { Translate, ValidatedField, ValidatedForm, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -80,7 +80,7 @@ export const PerfilUpdate = () => {
       <Row className="justify-content-center">
         <Col md="8">
           <h2 id="royalPetsApp.perfil.home.createOrEditLabel" data-cy="PerfilCreateUpdateHeading">
-            Crear o editar Perfil
+            <Translate contentKey="royalPetsApp.perfil.home.createOrEditLabel">Create or edit a Perfil</Translate>
           </h2>
         </Col>
       </Row>
@@ -90,72 +90,88 @@ export const PerfilUpdate = () => {
             <p>Loading...</p>
           ) : (
             <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
-              {!isNew && <ValidatedField name="id" required readOnly id="perfil-id" label="ID" validate={{ required: true }} />}
+              {!isNew && (
+                <ValidatedField
+                  name="id"
+                  required
+                  readOnly
+                  id="perfil-id"
+                  label={translate('global.field.id')}
+                  validate={{ required: true }}
+                />
+              )}
               <ValidatedField
-                label="Telefono"
+                label={translate('royalPetsApp.perfil.telefono')}
                 id="perfil-telefono"
                 name="telefono"
                 data-cy="telefono"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 20, message: 'Este campo no puede superar más de 20 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 20, message: translate('entity.validation.maxlength', { max: 20 }) },
                 }}
               />
               <ValidatedField
-                label="Primer Nombre"
+                label={translate('royalPetsApp.perfil.primerNombre')}
                 id="perfil-primerNombre"
                 name="primerNombre"
                 data-cy="primerNombre"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 50, message: 'Este campo no puede superar más de 50 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 50, message: translate('entity.validation.maxlength', { max: 50 }) },
                 }}
               />
               <ValidatedField
-                label="Segundo Nombre"
+                label={translate('royalPetsApp.perfil.segundoNombre')}
                 id="perfil-segundoNombre"
                 name="segundoNombre"
                 data-cy="segundoNombre"
                 type="text"
                 validate={{
-                  maxLength: { value: 50, message: 'Este campo no puede superar más de 50 caracteres.' },
+                  maxLength: { value: 50, message: translate('entity.validation.maxlength', { max: 50 }) },
                 }}
               />
               <ValidatedField
-                label="Primer Apellido"
+                label={translate('royalPetsApp.perfil.primerApellido')}
                 id="perfil-primerApellido"
                 name="primerApellido"
                 data-cy="primerApellido"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 50, message: 'Este campo no puede superar más de 50 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 50, message: translate('entity.validation.maxlength', { max: 50 }) },
                 }}
               />
               <ValidatedField
-                label="Segundo Apellido"
+                label={translate('royalPetsApp.perfil.segundoApellido')}
                 id="perfil-segundoApellido"
                 name="segundoApellido"
                 data-cy="segundoApellido"
                 type="text"
                 validate={{
-                  maxLength: { value: 50, message: 'Este campo no puede superar más de 50 caracteres.' },
+                  maxLength: { value: 50, message: translate('entity.validation.maxlength', { max: 50 }) },
                 }}
               />
               <ValidatedField
-                label="Numero Documento"
+                label={translate('royalPetsApp.perfil.numeroDocumento')}
                 id="perfil-numeroDocumento"
                 name="numeroDocumento"
                 data-cy="numeroDocumento"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 30, message: 'Este campo no puede superar más de 30 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 30, message: translate('entity.validation.maxlength', { max: 30 }) },
                 }}
               />
-              <ValidatedField id="perfil-user" name="user" data-cy="user" label="User" type="select" required>
+              <ValidatedField
+                id="perfil-user"
+                name="user"
+                data-cy="user"
+                label={translate('royalPetsApp.perfil.user')}
+                type="select"
+                required
+              >
                 <option value="" key="0" />
                 {users
                   ? users.map(otherEntity => (
@@ -165,12 +181,14 @@ export const PerfilUpdate = () => {
                     ))
                   : null}
               </ValidatedField>
-              <FormText>Este campo es obligatorio.</FormText>
+              <FormText>
+                <Translate contentKey="entity.validation.required">This field is required.</Translate>
+              </FormText>
               <ValidatedField
                 id="perfil-tipoDocumento"
                 name="tipoDocumento"
                 data-cy="tipoDocumento"
-                label="Tipo Documento"
+                label={translate('royalPetsApp.perfil.tipoDocumento')}
                 type="select"
                 required
               >
@@ -183,16 +201,21 @@ export const PerfilUpdate = () => {
                     ))
                   : null}
               </ValidatedField>
-              <FormText>Este campo es obligatorio.</FormText>
+              <FormText>
+                <Translate contentKey="entity.validation.required">This field is required.</Translate>
+              </FormText>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/perfil" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;
-                <span className="d-none d-md-inline">Volver</span>
+                <span className="d-none d-md-inline">
+                  <Translate contentKey="entity.action.back">Back</Translate>
+                </span>
               </Button>
               &nbsp;
               <Button variant="primary" id="save-entity" data-cy="entityCreateSaveButton" type="submit" disabled={updating}>
                 <FontAwesomeIcon icon="save" />
-                &nbsp; Guardar
+                &nbsp;
+                <Translate contentKey="entity.action.save">Save</Translate>
               </Button>
             </ValidatedForm>
           )}

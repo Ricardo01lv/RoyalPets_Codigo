@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { TranslatorContext } from 'react-jhipster';
 
 import { configureStore } from '@reduxjs/toolkit';
 import axios from 'axios';
@@ -13,6 +14,10 @@ describe('Creating account tests', () => {
     errorMessage: null,
     successMessage: null,
   };
+
+  beforeAll(() => {
+    TranslatorContext.registerTranslations('es', {});
+  });
 
   it('should return the initial state', () => {
     expect(register(undefined, { type: '' })).toEqual({
@@ -44,7 +49,7 @@ describe('Creating account tests', () => {
     ).toEqual({
       ...initialState,
       registrationSuccess: true,
-      successMessage: 'Registration saved! Please check your email for confirmation.',
+      successMessage: 'register.messages.success',
     });
   });
 

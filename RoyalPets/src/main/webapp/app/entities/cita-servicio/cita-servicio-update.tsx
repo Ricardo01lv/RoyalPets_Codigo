@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, FormText, Row } from 'react-bootstrap';
-import { ValidatedField, ValidatedForm } from 'react-jhipster';
+import { Translate, ValidatedField, ValidatedForm, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -83,7 +83,7 @@ export const CitaServicioUpdate = () => {
       <Row className="justify-content-center">
         <Col md="8">
           <h2 id="royalPetsApp.citaServicio.home.createOrEditLabel" data-cy="CitaServicioCreateUpdateHeading">
-            Crear o editar Cita Servicio
+            <Translate contentKey="royalPetsApp.citaServicio.home.createOrEditLabel">Create or edit a CitaServicio</Translate>
           </h2>
         </Col>
       </Row>
@@ -93,36 +93,58 @@ export const CitaServicioUpdate = () => {
             <p>Loading...</p>
           ) : (
             <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
-              {!isNew && <ValidatedField name="id" required readOnly id="cita-servicio-id" label="ID" validate={{ required: true }} />}
+              {!isNew && (
+                <ValidatedField
+                  name="id"
+                  required
+                  readOnly
+                  id="cita-servicio-id"
+                  label={translate('global.field.id')}
+                  validate={{ required: true }}
+                />
+              )}
               <ValidatedField
-                label="Fecha Cita"
+                label={translate('royalPetsApp.citaServicio.fechaCita')}
                 id="cita-servicio-fechaCita"
                 name="fechaCita"
                 data-cy="fechaCita"
                 type="date"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
+                  required: { value: true, message: translate('entity.validation.required') },
                 }}
               />
               <ValidatedField
-                label="Hora Cita"
+                label={translate('royalPetsApp.citaServicio.horaCita')}
                 id="cita-servicio-horaCita"
                 name="horaCita"
                 data-cy="horaCita"
                 type="time"
                 placeholder="HH:mm"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
+                  required: { value: true, message: translate('entity.validation.required') },
                 }}
               />
-              <ValidatedField label="Estado" id="cita-servicio-estado" name="estado" data-cy="estado" type="select">
+              <ValidatedField
+                label={translate('royalPetsApp.citaServicio.estado')}
+                id="cita-servicio-estado"
+                name="estado"
+                data-cy="estado"
+                type="select"
+              >
                 {estadoAgendaValues.map(estadoAgenda => (
                   <option value={estadoAgenda} key={estadoAgenda}>
-                    {estadoAgenda}
+                    {translate(`royalPetsApp.EstadoAgenda.${estadoAgenda}`)}
                   </option>
                 ))}
               </ValidatedField>
-              <ValidatedField id="cita-servicio-mascota" name="mascota" data-cy="mascota" label="Mascota" type="select" required>
+              <ValidatedField
+                id="cita-servicio-mascota"
+                name="mascota"
+                data-cy="mascota"
+                label={translate('royalPetsApp.citaServicio.mascota')}
+                type="select"
+                required
+              >
                 <option value="" key="0" />
                 {mascotas
                   ? mascotas.map(otherEntity => (
@@ -132,8 +154,17 @@ export const CitaServicioUpdate = () => {
                     ))
                   : null}
               </ValidatedField>
-              <FormText>Este campo es obligatorio.</FormText>
-              <ValidatedField id="cita-servicio-empleado" name="empleado" data-cy="empleado" label="Empleado" type="select" required>
+              <FormText>
+                <Translate contentKey="entity.validation.required">This field is required.</Translate>
+              </FormText>
+              <ValidatedField
+                id="cita-servicio-empleado"
+                name="empleado"
+                data-cy="empleado"
+                label={translate('royalPetsApp.citaServicio.empleado')}
+                type="select"
+                required
+              >
                 <option value="" key="0" />
                 {empleados
                   ? empleados.map(otherEntity => (
@@ -143,16 +174,21 @@ export const CitaServicioUpdate = () => {
                     ))
                   : null}
               </ValidatedField>
-              <FormText>Este campo es obligatorio.</FormText>
+              <FormText>
+                <Translate contentKey="entity.validation.required">This field is required.</Translate>
+              </FormText>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/cita-servicio" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;
-                <span className="d-none d-md-inline">Volver</span>
+                <span className="d-none d-md-inline">
+                  <Translate contentKey="entity.action.back">Back</Translate>
+                </span>
               </Button>
               &nbsp;
               <Button variant="primary" id="save-entity" data-cy="entityCreateSaveButton" type="submit" disabled={updating}>
                 <FontAwesomeIcon icon="save" />
-                &nbsp; Guardar
+                &nbsp;
+                <Translate contentKey="entity.action.save">Save</Translate>
               </Button>
             </ValidatedForm>
           )}

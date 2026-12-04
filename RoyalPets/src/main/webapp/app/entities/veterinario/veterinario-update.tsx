@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, FormText, Row } from 'react-bootstrap';
-import { ValidatedField, ValidatedForm, isNumber } from 'react-jhipster';
+import { Translate, ValidatedField, ValidatedForm, isNumber, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -81,7 +81,7 @@ export const VeterinarioUpdate = () => {
       <Row className="justify-content-center">
         <Col md="8">
           <h2 id="royalPetsApp.veterinario.home.createOrEditLabel" data-cy="VeterinarioCreateUpdateHeading">
-            Crear o editar Veterinario
+            <Translate contentKey="royalPetsApp.veterinario.home.createOrEditLabel">Create or edit a Veterinario</Translate>
           </h2>
         </Col>
       </Row>
@@ -91,81 +91,103 @@ export const VeterinarioUpdate = () => {
             <p>Loading...</p>
           ) : (
             <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
-              {!isNew && <ValidatedField name="id" required readOnly id="veterinario-id" label="ID" validate={{ required: true }} />}
+              {!isNew && (
+                <ValidatedField
+                  name="id"
+                  required
+                  readOnly
+                  id="veterinario-id"
+                  label={translate('global.field.id')}
+                  validate={{ required: true }}
+                />
+              )}
               <ValidatedField
-                label="Licencia Profesional"
+                label={translate('royalPetsApp.veterinario.licenciaProfesional')}
                 id="veterinario-licenciaProfesional"
                 name="licenciaProfesional"
                 data-cy="licenciaProfesional"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 50, message: 'Este campo no puede superar más de 50 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 50, message: translate('entity.validation.maxlength', { max: 50 }) },
                 }}
               />
               <ValidatedField
-                label="Especialidad"
+                label={translate('royalPetsApp.veterinario.especialidad')}
                 id="veterinario-especialidad"
                 name="especialidad"
                 data-cy="especialidad"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 50, message: 'Este campo no puede superar más de 50 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 50, message: translate('entity.validation.maxlength', { max: 50 }) },
                 }}
               />
-              <ValidatedField label="Estado" id="veterinario-estado" name="estado" data-cy="estado" type="select">
+              <ValidatedField
+                label={translate('royalPetsApp.veterinario.estado')}
+                id="veterinario-estado"
+                name="estado"
+                data-cy="estado"
+                type="select"
+              >
                 {estadoValues.map(estado => (
                   <option value={estado} key={estado}>
-                    {estado}
+                    {translate(`royalPetsApp.Estado.${estado}`)}
                   </option>
                 ))}
               </ValidatedField>
               <ValidatedField
-                label="Hora Inicio Jornada"
+                label={translate('royalPetsApp.veterinario.horaInicioJornada')}
                 id="veterinario-horaInicioJornada"
                 name="horaInicioJornada"
                 data-cy="horaInicioJornada"
                 type="time"
                 placeholder="HH:mm"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
+                  required: { value: true, message: translate('entity.validation.required') },
                 }}
               />
               <ValidatedField
-                label="Hora Fin Jornada"
+                label={translate('royalPetsApp.veterinario.horaFinJornada')}
                 id="veterinario-horaFinJornada"
                 name="horaFinJornada"
                 data-cy="horaFinJornada"
                 type="time"
                 placeholder="HH:mm"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
+                  required: { value: true, message: translate('entity.validation.required') },
                 }}
               />
               <ValidatedField
-                label="Dias Atencion"
+                label={translate('royalPetsApp.veterinario.diasAtencion')}
                 id="veterinario-diasAtencion"
                 name="diasAtencion"
                 data-cy="diasAtencion"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 50, message: 'Este campo no puede superar más de 50 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 50, message: translate('entity.validation.maxlength', { max: 50 }) },
                 }}
               />
               <ValidatedField
-                label="Duracion Cita"
+                label={translate('royalPetsApp.veterinario.duracionCita')}
                 id="veterinario-duracionCita"
                 name="duracionCita"
                 data-cy="duracionCita"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  validate: v => isNumber(v) || 'Este campo debe ser un número.',
+                  required: { value: true, message: translate('entity.validation.required') },
+                  validate: v => isNumber(v) || translate('entity.validation.number'),
                 }}
               />
-              <ValidatedField id="veterinario-perfil" name="perfil" data-cy="perfil" label="Perfil" type="select" required>
+              <ValidatedField
+                id="veterinario-perfil"
+                name="perfil"
+                data-cy="perfil"
+                label={translate('royalPetsApp.veterinario.perfil')}
+                type="select"
+                required
+              >
                 <option value="" key="0" />
                 {perfils
                   ? perfils.map(otherEntity => (
@@ -175,16 +197,21 @@ export const VeterinarioUpdate = () => {
                     ))
                   : null}
               </ValidatedField>
-              <FormText>Este campo es obligatorio.</FormText>
+              <FormText>
+                <Translate contentKey="entity.validation.required">This field is required.</Translate>
+              </FormText>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/veterinario" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;
-                <span className="d-none d-md-inline">Volver</span>
+                <span className="d-none d-md-inline">
+                  <Translate contentKey="entity.action.back">Back</Translate>
+                </span>
               </Button>
               &nbsp;
               <Button variant="primary" id="save-entity" data-cy="entityCreateSaveButton" type="submit" disabled={updating}>
                 <FontAwesomeIcon icon="save" />
-                &nbsp; Guardar
+                &nbsp;
+                <Translate contentKey="entity.action.save">Save</Translate>
               </Button>
             </ValidatedForm>
           )}

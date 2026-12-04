@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Badge, Button, Col, Row, Table } from 'react-bootstrap';
+import { Translate } from 'react-jhipster';
 
 import { faEye, faSync } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -43,12 +44,15 @@ export const HealthPage = () => {
   return (
     <div>
       <h2 id="health-page-heading" data-cy="healthPageHeading">
-        Control de salud
+        <Translate contentKey="health.title">Health Checks</Translate>
       </h2>
       <p>
         <Button onClick={fetchSystemHealth} color={`btn ${isFetching ? 'btn-danger' : 'btn-primary'}`} disabled={isFetching}>
           <FontAwesomeIcon icon={faSync} />
-          &nbsp; Refrescar
+          &nbsp;
+          <Translate component="span" contentKey="health.refresh.button">
+            Refresh
+          </Translate>
         </Button>
       </p>
       <Row>
@@ -56,9 +60,15 @@ export const HealthPage = () => {
           <Table bordered aria-describedby="health-page-heading">
             <thead>
               <tr>
-                <th>Nombre del servicio</th>
-                <th>Estado</th>
-                <th>Detalles</th>
+                <th>
+                  <Translate contentKey="health.table.service">Service Name</Translate>
+                </th>
+                <th>
+                  <Translate contentKey="health.table.status">Status</Translate>
+                </th>
+                <th>
+                  <Translate contentKey="health.details.details">Details</Translate>
+                </th>
               </tr>
             </thead>
             <tbody>

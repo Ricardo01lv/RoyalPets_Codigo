@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
-import { TextFormat } from 'react-jhipster';
+import { TextFormat, Translate } from 'react-jhipster';
 import { Link, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -23,14 +23,20 @@ export const CitaMedicaDetail = () => {
   return (
     <Row>
       <Col md="8">
-        <h2 data-cy="citaMedicaDetailsHeading">Cita Medica</h2>
+        <h2 data-cy="citaMedicaDetailsHeading">
+          <Translate contentKey="royalPetsApp.citaMedica.detail.title">CitaMedica</Translate>
+        </h2>
         <dl className="jh-entity-details">
           <dt>
-            <span id="id">ID</span>
+            <span id="id">
+              <Translate contentKey="global.field.id">ID</Translate>
+            </span>
           </dt>
           <dd>{citaMedicaEntity.id}</dd>
           <dt>
-            <span id="fechaCita">Fecha Cita</span>
+            <span id="fechaCita">
+              <Translate contentKey="royalPetsApp.citaMedica.fechaCita">Fecha Cita</Translate>
+            </span>
           </dt>
           <dd>
             {citaMedicaEntity.fechaCita ? (
@@ -38,32 +44,50 @@ export const CitaMedicaDetail = () => {
             ) : null}
           </dd>
           <dt>
-            <span id="motivoCita">Motivo Cita</span>
+            <span id="motivoCita">
+              <Translate contentKey="royalPetsApp.citaMedica.motivoCita">Motivo Cita</Translate>
+            </span>
           </dt>
           <dd>{citaMedicaEntity.motivoCita}</dd>
           <dt>
-            <span id="horaInicio">Hora Inicio</span>
+            <span id="horaInicio">
+              <Translate contentKey="royalPetsApp.citaMedica.horaInicio">Hora Inicio</Translate>
+            </span>
           </dt>
           <dd>{citaMedicaEntity.horaInicio}</dd>
           <dt>
-            <span id="horaFin">Hora Fin</span>
+            <span id="horaFin">
+              <Translate contentKey="royalPetsApp.citaMedica.horaFin">Hora Fin</Translate>
+            </span>
           </dt>
           <dd>{citaMedicaEntity.horaFin}</dd>
           <dt>
-            <span id="estado">Estado</span>
+            <span id="estado">
+              <Translate contentKey="royalPetsApp.citaMedica.estado">Estado</Translate>
+            </span>
           </dt>
           <dd>{citaMedicaEntity.estado}</dd>
-          <dt>Mascota</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.citaMedica.mascota">Mascota</Translate>
+          </dt>
           <dd>{citaMedicaEntity.mascota ? citaMedicaEntity.mascota.nombre : ''}</dd>
-          <dt>Veterinario</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.citaMedica.veterinario">Veterinario</Translate>
+          </dt>
           <dd>{citaMedicaEntity.veterinario ? citaMedicaEntity.veterinario.licenciaProfesional : ''}</dd>
         </dl>
         <Button as={Link as any} to="/cita-medica" replace variant="info" data-cy="entityDetailsBackButton">
-          <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
+          <FontAwesomeIcon icon="arrow-left" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.back">Back</Translate>
+          </span>
         </Button>
         &nbsp;
         <Button as={Link as any} to={`/cita-medica/${citaMedicaEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          <FontAwesomeIcon icon="pencil-alt" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.edit">Edit</Translate>
+          </span>
         </Button>
       </Col>
     </Row>

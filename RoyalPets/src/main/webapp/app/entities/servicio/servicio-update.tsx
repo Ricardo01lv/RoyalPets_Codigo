@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
-import { ValidatedField, ValidatedForm, isNumber } from 'react-jhipster';
+import { Translate, ValidatedField, ValidatedForm, isNumber, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -75,7 +75,7 @@ export const ServicioUpdate = () => {
       <Row className="justify-content-center">
         <Col md="8">
           <h2 id="royalPetsApp.servicio.home.createOrEditLabel" data-cy="ServicioCreateUpdateHeading">
-            Crear o editar Servicio
+            <Translate contentKey="royalPetsApp.servicio.home.createOrEditLabel">Create or edit a Servicio</Translate>
           </h2>
         </Col>
       </Row>
@@ -85,56 +85,74 @@ export const ServicioUpdate = () => {
             <p>Loading...</p>
           ) : (
             <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
-              {!isNew && <ValidatedField name="id" required readOnly id="servicio-id" label="ID" validate={{ required: true }} />}
+              {!isNew && (
+                <ValidatedField
+                  name="id"
+                  required
+                  readOnly
+                  id="servicio-id"
+                  label={translate('global.field.id')}
+                  validate={{ required: true }}
+                />
+              )}
               <ValidatedField
-                label="Nombre"
+                label={translate('royalPetsApp.servicio.nombre')}
                 id="servicio-nombre"
                 name="nombre"
                 data-cy="nombre"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 100, message: 'Este campo no puede superar más de 100 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 100, message: translate('entity.validation.maxlength', { max: 100 }) },
                 }}
               />
               <ValidatedField
-                label="Descripcion"
+                label={translate('royalPetsApp.servicio.descripcion')}
                 id="servicio-descripcion"
                 name="descripcion"
                 data-cy="descripcion"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 200, message: 'Este campo no puede superar más de 200 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 200, message: translate('entity.validation.maxlength', { max: 200 }) },
                 }}
               />
               <ValidatedField
-                label="Precio"
+                label={translate('royalPetsApp.servicio.precio')}
                 id="servicio-precio"
                 name="precio"
                 data-cy="precio"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  validate: v => isNumber(v) || 'Este campo debe ser un número.',
+                  required: { value: true, message: translate('entity.validation.required') },
+                  validate: v => isNumber(v) || translate('entity.validation.number'),
                 }}
               />
-              <ValidatedField label="Estado" id="servicio-estado" name="estado" data-cy="estado" type="select">
+              <ValidatedField
+                label={translate('royalPetsApp.servicio.estado')}
+                id="servicio-estado"
+                name="estado"
+                data-cy="estado"
+                type="select"
+              >
                 {estadoValues.map(estado => (
                   <option value={estado} key={estado}>
-                    {estado}
+                    {translate(`royalPetsApp.Estado.${estado}`)}
                   </option>
                 ))}
               </ValidatedField>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/servicio" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;
-                <span className="d-none d-md-inline">Volver</span>
+                <span className="d-none d-md-inline">
+                  <Translate contentKey="entity.action.back">Back</Translate>
+                </span>
               </Button>
               &nbsp;
               <Button variant="primary" id="save-entity" data-cy="entityCreateSaveButton" type="submit" disabled={updating}>
                 <FontAwesomeIcon icon="save" />
-                &nbsp; Guardar
+                &nbsp;
+                <Translate contentKey="entity.action.save">Save</Translate>
               </Button>
             </ValidatedForm>
           )}

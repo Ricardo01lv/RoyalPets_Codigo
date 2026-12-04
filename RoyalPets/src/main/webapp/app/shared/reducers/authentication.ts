@@ -5,6 +5,7 @@ import axios, { AxiosResponse } from 'axios';
 
 import { AppThunk } from 'app/config/store';
 import { AUTHENTICATION_TOKEN_KEY } from 'app/shared/jhipster/constants';
+import { setLocale } from 'app/shared/reducers/locale';
 
 import { serializeAxiosError } from './reducer.utils';
 
@@ -25,8 +26,14 @@ export type AuthenticationState = Readonly<typeof initialState>;
 
 // Actions
 
-export const getSession = (): AppThunk => dispatch => {
-  dispatch(getAccount());
+export const getSession = (): AppThunk => async (dispatch, getState) => {
+  await dispatch(getAccount());
+
+  const { account } = getState().authentication;
+  if (account?.langKey) {
+    const langKey = Storage.session.get('locale', account.langKey);
+    await dispatch(setLocale(langKey));
+  }
 };
 
 export const getAccount = createAsyncThunk('authentication/get_account', async () => axios.get<any>('api/account'), {

@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
-import { TextFormat } from 'react-jhipster';
+import { TextFormat, Translate } from 'react-jhipster';
 import { Link, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -23,14 +23,20 @@ export const HistorialClinicoDetail = () => {
   return (
     <Row>
       <Col md="8">
-        <h2 data-cy="historialClinicoDetailsHeading">Historial Clinico</h2>
+        <h2 data-cy="historialClinicoDetailsHeading">
+          <Translate contentKey="royalPetsApp.historialClinico.detail.title">HistorialClinico</Translate>
+        </h2>
         <dl className="jh-entity-details">
           <dt>
-            <span id="id">ID</span>
+            <span id="id">
+              <Translate contentKey="global.field.id">ID</Translate>
+            </span>
           </dt>
           <dd>{historialClinicoEntity.id}</dd>
           <dt>
-            <span id="fechaCreacion">Fecha Creacion</span>
+            <span id="fechaCreacion">
+              <Translate contentKey="royalPetsApp.historialClinico.fechaCreacion">Fecha Creacion</Translate>
+            </span>
           </dt>
           <dd>
             {historialClinicoEntity.fechaCreacion ? (
@@ -38,18 +44,28 @@ export const HistorialClinicoDetail = () => {
             ) : null}
           </dd>
           <dt>
-            <span id="observaciones">Observaciones</span>
+            <span id="observaciones">
+              <Translate contentKey="royalPetsApp.historialClinico.observaciones">Observaciones</Translate>
+            </span>
           </dt>
           <dd>{historialClinicoEntity.observaciones}</dd>
-          <dt>Mascota</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.historialClinico.mascota">Mascota</Translate>
+          </dt>
           <dd>{historialClinicoEntity.mascota ? historialClinicoEntity.mascota.nombre : ''}</dd>
         </dl>
         <Button as={Link as any} to="/historial-clinico" replace variant="info" data-cy="entityDetailsBackButton">
-          <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
+          <FontAwesomeIcon icon="arrow-left" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.back">Back</Translate>
+          </span>
         </Button>
         &nbsp;
         <Button as={Link as any} to={`/historial-clinico/${historialClinicoEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          <FontAwesomeIcon icon="pencil-alt" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.edit">Edit</Translate>
+          </span>
         </Button>
       </Col>
     </Row>

@@ -1,0 +1,29 @@
+{
+  "royalPetsApp": {
+    "citaServicio": {
+      "home": {
+        "title": "Cita Servicios",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Cita Servicio",
+        "createOrEditLabel": "Crear o editar Cita Servicio",
+        "notFound": "Ningún Cita Servicios encontrado"
+      },
+      "created": "Un nuevo Cita Servicio ha sido creado con el identificador {{ param }}",
+      "updated": "Un Cita Servicio ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Cita Servicio ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Cita Servicio {{ id }}?"
+      },
+      "detail": {
+        "title": "Cita Servicio"
+      },
+      "id": "ID",
+      "fechaCita": "Fecha Cita",
+      "horaCita": "Hora Cita",
+      "estado": "Estado",
+      "servicioMascota": "Servicio Mascota",
+      "mascota": "Mascota",
+      "empleado": "Empleado"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, TextFormat, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, TextFormat, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
@@ -94,14 +94,16 @@ export const ServicioMascota = () => {
   return (
     <div>
       <h2 id="servicio-mascota-heading" data-cy="ServicioMascotaHeading">
-        Servicio Mascotas
+        <Translate contentKey="royalPetsApp.servicioMascota.home.title">Servicio Mascotas</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon="sync" spin={loading} />{' '}
+            <Translate contentKey="royalPetsApp.servicioMascota.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="/servicio-mascota/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
             <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Servicio Mascota
+            &nbsp;
+            <Translate contentKey="royalPetsApp.servicioMascota.home.createLabel">Create new Servicio Mascota</Translate>
           </Link>
         </div>
       </h2>
@@ -111,19 +113,23 @@ export const ServicioMascota = () => {
             <thead>
               <tr>
                 <th className="hand" onClick={sort('id')}>
-                  ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+                  <Translate contentKey="royalPetsApp.servicioMascota.id">ID</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
                 </th>
                 <th className="hand" onClick={sort('fechaServicio')}>
-                  Fecha Servicio <FontAwesomeIcon icon={getSortIconByFieldName('fechaServicio')} />
+                  <Translate contentKey="royalPetsApp.servicioMascota.fechaServicio">Fecha Servicio</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('fechaServicio')} />
                 </th>
                 <th className="hand" onClick={sort('estado')}>
-                  Estado <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
+                  <Translate contentKey="royalPetsApp.servicioMascota.estado">Estado</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('estado')} />
                 </th>
                 <th>
-                  Servicio <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.servicioMascota.servicio">Servicio</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th>
-                  Cita Servicio <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.servicioMascota.citaServicio">Cita Servicio</Translate>{' '}
+                  <FontAwesomeIcon icon="sort" />
                 </th>
                 <th />
               </tr>
@@ -141,7 +147,9 @@ export const ServicioMascota = () => {
                       <TextFormat type="date" value={servicioMascota.fechaServicio} format={APP_DATE_FORMAT} />
                     ) : null}
                   </td>
-                  <td>{servicioMascota.estado}</td>
+                  <td>
+                    <Translate contentKey={`royalPetsApp.EstadoAgenda.${servicioMascota.estado}`} />
+                  </td>
                   <td>
                     {servicioMascota.servicio ? (
                       <Link to={`/servicio/${servicioMascota.servicio.id}`}>{servicioMascota.servicio.nombre}</Link>
@@ -165,7 +173,10 @@ export const ServicioMascota = () => {
                         size="sm"
                         data-cy="entityDetailsButton"
                       >
-                        <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
+                        <FontAwesomeIcon icon="eye" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.view">View</Translate>
+                        </span>
                       </Button>
                       <Button
                         as={Link as any}
@@ -174,7 +185,10 @@ export const ServicioMascota = () => {
                         size="sm"
                         data-cy="entityEditButton"
                       >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        <FontAwesomeIcon icon="pencil-alt" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.edit">Edit</Translate>
+                        </span>
                       </Button>
                       <Button
                         onClick={() =>
@@ -184,7 +198,10 @@ export const ServicioMascota = () => {
                         size="sm"
                         data-cy="entityDeleteButton"
                       >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        <FontAwesomeIcon icon="trash" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.delete">Delete</Translate>
+                        </span>
                       </Button>
                     </div>
                   </td>
@@ -193,13 +210,17 @@ export const ServicioMascota = () => {
             </tbody>
           </Table>
         ) : (
-          !loading && <div className="alert alert-warning">Ningún Servicio Mascotas encontrado</div>
+          !loading && (
+            <div className="alert alert-warning">
+              <Translate contentKey="royalPetsApp.servicioMascota.home.notFound">No Servicio Mascotas found</Translate>
+            </div>
+          )
         )}
       </div>
       {totalItems ? (
         <div className={servicioMascotaList && servicioMascotaList.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} />
+            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination

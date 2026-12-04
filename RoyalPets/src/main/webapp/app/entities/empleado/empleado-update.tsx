@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, FormText, Row } from 'react-bootstrap';
-import { ValidatedField, ValidatedForm } from 'react-jhipster';
+import { Translate, ValidatedField, ValidatedForm, translate } from 'react-jhipster';
 import { Link, useNavigate, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -78,7 +78,7 @@ export const EmpleadoUpdate = () => {
       <Row className="justify-content-center">
         <Col md="8">
           <h2 id="royalPetsApp.empleado.home.createOrEditLabel" data-cy="EmpleadoCreateUpdateHeading">
-            Crear o editar Empleado
+            <Translate contentKey="royalPetsApp.empleado.home.createOrEditLabel">Create or edit a Empleado</Translate>
           </h2>
         </Col>
       </Row>
@@ -88,37 +88,59 @@ export const EmpleadoUpdate = () => {
             <p>Loading...</p>
           ) : (
             <ValidatedForm mode="all" defaultValues={defaultValues()} onSubmit={saveEntity}>
-              {!isNew && <ValidatedField name="id" required readOnly id="empleado-id" label="ID" validate={{ required: true }} />}
+              {!isNew && (
+                <ValidatedField
+                  name="id"
+                  required
+                  readOnly
+                  id="empleado-id"
+                  label={translate('global.field.id')}
+                  validate={{ required: true }}
+                />
+              )}
               <ValidatedField
-                label="Codigo Empleado"
+                label={translate('royalPetsApp.empleado.codigoEmpleado')}
                 id="empleado-codigoEmpleado"
                 name="codigoEmpleado"
                 data-cy="codigoEmpleado"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 30, message: 'Este campo no puede superar más de 30 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 30, message: translate('entity.validation.maxlength', { max: 30 }) },
                 }}
               />
               <ValidatedField
-                label="Cargo"
+                label={translate('royalPetsApp.empleado.cargo')}
                 id="empleado-cargo"
                 name="cargo"
                 data-cy="cargo"
                 type="text"
                 validate={{
-                  required: { value: true, message: 'Este campo es obligatorio.' },
-                  maxLength: { value: 100, message: 'Este campo no puede superar más de 100 caracteres.' },
+                  required: { value: true, message: translate('entity.validation.required') },
+                  maxLength: { value: 100, message: translate('entity.validation.maxlength', { max: 100 }) },
                 }}
               />
-              <ValidatedField label="Estado" id="empleado-estado" name="estado" data-cy="estado" type="select">
+              <ValidatedField
+                label={translate('royalPetsApp.empleado.estado')}
+                id="empleado-estado"
+                name="estado"
+                data-cy="estado"
+                type="select"
+              >
                 {estadoValues.map(estado => (
                   <option value={estado} key={estado}>
-                    {estado}
+                    {translate(`royalPetsApp.Estado.${estado}`)}
                   </option>
                 ))}
               </ValidatedField>
-              <ValidatedField id="empleado-perfil" name="perfil" data-cy="perfil" label="Perfil" type="select" required>
+              <ValidatedField
+                id="empleado-perfil"
+                name="perfil"
+                data-cy="perfil"
+                label={translate('royalPetsApp.empleado.perfil')}
+                type="select"
+                required
+              >
                 <option value="" key="0" />
                 {perfils
                   ? perfils.map(otherEntity => (
@@ -128,16 +150,21 @@ export const EmpleadoUpdate = () => {
                     ))
                   : null}
               </ValidatedField>
-              <FormText>Este campo es obligatorio.</FormText>
+              <FormText>
+                <Translate contentKey="entity.validation.required">This field is required.</Translate>
+              </FormText>
               <Button as={Link as any} id="cancel-save" data-cy="entityCreateCancelButton" to="/empleado" replace variant="info">
                 <FontAwesomeIcon icon="arrow-left" />
                 &nbsp;
-                <span className="d-none d-md-inline">Volver</span>
+                <span className="d-none d-md-inline">
+                  <Translate contentKey="entity.action.back">Back</Translate>
+                </span>
               </Button>
               &nbsp;
               <Button variant="primary" id="save-entity" data-cy="entityCreateSaveButton" type="submit" disabled={updating}>
                 <FontAwesomeIcon icon="save" />
-                &nbsp; Guardar
+                &nbsp;
+                <Translate contentKey="entity.action.save">Save</Translate>
               </Button>
             </ValidatedForm>
           )}

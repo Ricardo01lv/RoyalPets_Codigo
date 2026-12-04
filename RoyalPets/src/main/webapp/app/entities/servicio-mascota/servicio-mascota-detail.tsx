@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
-import { TextFormat } from 'react-jhipster';
+import { TextFormat, Translate } from 'react-jhipster';
 import { Link, useParams } from 'react-router';
 
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -23,14 +23,20 @@ export const ServicioMascotaDetail = () => {
   return (
     <Row>
       <Col md="8">
-        <h2 data-cy="servicioMascotaDetailsHeading">Servicio Mascota</h2>
+        <h2 data-cy="servicioMascotaDetailsHeading">
+          <Translate contentKey="royalPetsApp.servicioMascota.detail.title">ServicioMascota</Translate>
+        </h2>
         <dl className="jh-entity-details">
           <dt>
-            <span id="id">ID</span>
+            <span id="id">
+              <Translate contentKey="global.field.id">ID</Translate>
+            </span>
           </dt>
           <dd>{servicioMascotaEntity.id}</dd>
           <dt>
-            <span id="fechaServicio">Fecha Servicio</span>
+            <span id="fechaServicio">
+              <Translate contentKey="royalPetsApp.servicioMascota.fechaServicio">Fecha Servicio</Translate>
+            </span>
           </dt>
           <dd>
             {servicioMascotaEntity.fechaServicio ? (
@@ -38,20 +44,32 @@ export const ServicioMascotaDetail = () => {
             ) : null}
           </dd>
           <dt>
-            <span id="estado">Estado</span>
+            <span id="estado">
+              <Translate contentKey="royalPetsApp.servicioMascota.estado">Estado</Translate>
+            </span>
           </dt>
           <dd>{servicioMascotaEntity.estado}</dd>
-          <dt>Servicio</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.servicioMascota.servicio">Servicio</Translate>
+          </dt>
           <dd>{servicioMascotaEntity.servicio ? servicioMascotaEntity.servicio.nombre : ''}</dd>
-          <dt>Cita Servicio</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.servicioMascota.citaServicio">Cita Servicio</Translate>
+          </dt>
           <dd>{servicioMascotaEntity.citaServicio ? servicioMascotaEntity.citaServicio.fechaCita : ''}</dd>
         </dl>
         <Button as={Link as any} to="/servicio-mascota" replace variant="info" data-cy="entityDetailsBackButton">
-          <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
+          <FontAwesomeIcon icon="arrow-left" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.back">Back</Translate>
+          </span>
         </Button>
         &nbsp;
         <Button as={Link as any} to={`/servicio-mascota/${servicioMascotaEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          <FontAwesomeIcon icon="pencil-alt" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.edit">Edit</Translate>
+          </span>
         </Button>
       </Col>
     </Row>

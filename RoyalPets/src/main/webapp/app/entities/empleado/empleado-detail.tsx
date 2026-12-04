@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { Button, Col, Row } from 'react-bootstrap';
+import { Translate } from 'react-jhipster';
 import { Link, useParams } from 'react-router';
-import {} from 'react-jhipster';
+
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { useAppDispatch, useAppSelector } from 'app/config/store';
@@ -21,33 +22,51 @@ export const EmpleadoDetail = () => {
   return (
     <Row>
       <Col md="8">
-        <h2 data-cy="empleadoDetailsHeading">Empleado</h2>
+        <h2 data-cy="empleadoDetailsHeading">
+          <Translate contentKey="royalPetsApp.empleado.detail.title">Empleado</Translate>
+        </h2>
         <dl className="jh-entity-details">
           <dt>
-            <span id="id">ID</span>
+            <span id="id">
+              <Translate contentKey="global.field.id">ID</Translate>
+            </span>
           </dt>
           <dd>{empleadoEntity.id}</dd>
           <dt>
-            <span id="codigoEmpleado">Codigo Empleado</span>
+            <span id="codigoEmpleado">
+              <Translate contentKey="royalPetsApp.empleado.codigoEmpleado">Codigo Empleado</Translate>
+            </span>
           </dt>
           <dd>{empleadoEntity.codigoEmpleado}</dd>
           <dt>
-            <span id="cargo">Cargo</span>
+            <span id="cargo">
+              <Translate contentKey="royalPetsApp.empleado.cargo">Cargo</Translate>
+            </span>
           </dt>
           <dd>{empleadoEntity.cargo}</dd>
           <dt>
-            <span id="estado">Estado</span>
+            <span id="estado">
+              <Translate contentKey="royalPetsApp.empleado.estado">Estado</Translate>
+            </span>
           </dt>
           <dd>{empleadoEntity.estado}</dd>
-          <dt>Perfil</dt>
+          <dt>
+            <Translate contentKey="royalPetsApp.empleado.perfil">Perfil</Translate>
+          </dt>
           <dd>{empleadoEntity.perfil ? empleadoEntity.perfil.primerNombre : ''}</dd>
         </dl>
         <Button as={Link as any} to="/empleado" replace variant="info" data-cy="entityDetailsBackButton">
-          <FontAwesomeIcon icon="arrow-left" /> <span className="d-none d-md-inline">Volver</span>
+          <FontAwesomeIcon icon="arrow-left" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.back">Back</Translate>
+          </span>
         </Button>
         &nbsp;
         <Button as={Link as any} to={`/empleado/${empleadoEntity.id}/edit`} replace variant="primary">
-          <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+          <FontAwesomeIcon icon="pencil-alt" />{' '}
+          <span className="d-none d-md-inline">
+            <Translate contentKey="entity.action.edit">Edit</Translate>
+          </span>
         </Button>
       </Col>
     </Row>

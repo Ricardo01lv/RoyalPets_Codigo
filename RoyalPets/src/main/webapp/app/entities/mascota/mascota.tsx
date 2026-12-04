@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Button, Table } from 'react-bootstrap';
-import { JhiItemCount, JhiPagination, TextFormat, getPaginationState } from 'react-jhipster';
+import { JhiItemCount, JhiPagination, TextFormat, Translate, getPaginationState } from 'react-jhipster';
 import { Link, useLocation, useNavigate } from 'react-router';
 
 import { faSort, faSortDown, faSortUp } from '@fortawesome/free-solid-svg-icons';
@@ -94,14 +94,16 @@ export const Mascota = () => {
   return (
     <div>
       <h2 id="mascota-heading" data-cy="MascotaHeading">
-        Mascotas
+        <Translate contentKey="royalPetsApp.mascota.home.title">Mascotas</Translate>
         <div className="d-flex justify-content-end">
           <Button className="me-2" variant="info" onClick={handleSyncList} disabled={loading}>
-            <FontAwesomeIcon icon="sync" spin={loading} /> Refrescar lista
+            <FontAwesomeIcon icon="sync" spin={loading} />{' '}
+            <Translate contentKey="royalPetsApp.mascota.home.refreshListLabel">Refresh List</Translate>
           </Button>
           <Link to="/mascota/new" className="btn btn-primary jh-create-entity" id="jh-create-entity" data-cy="entityCreateButton">
             <FontAwesomeIcon icon="plus" />
-            &nbsp; Crear nuevo Mascota
+            &nbsp;
+            <Translate contentKey="royalPetsApp.mascota.home.createLabel">Create new Mascota</Translate>
           </Link>
         </div>
       </h2>
@@ -111,31 +113,38 @@ export const Mascota = () => {
             <thead>
               <tr>
                 <th className="hand" onClick={sort('id')}>
-                  ID <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
+                  <Translate contentKey="royalPetsApp.mascota.id">ID</Translate> <FontAwesomeIcon icon={getSortIconByFieldName('id')} />
                 </th>
                 <th className="hand" onClick={sort('nombre')}>
-                  Nombre <FontAwesomeIcon icon={getSortIconByFieldName('nombre')} />
+                  <Translate contentKey="royalPetsApp.mascota.nombre">Nombre</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('nombre')} />
                 </th>
                 <th className="hand" onClick={sort('especie')}>
-                  Especie <FontAwesomeIcon icon={getSortIconByFieldName('especie')} />
+                  <Translate contentKey="royalPetsApp.mascota.especie">Especie</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('especie')} />
                 </th>
                 <th className="hand" onClick={sort('raza')}>
-                  Raza <FontAwesomeIcon icon={getSortIconByFieldName('raza')} />
+                  <Translate contentKey="royalPetsApp.mascota.raza">Raza</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('raza')} />
                 </th>
                 <th className="hand" onClick={sort('peso')}>
-                  Peso <FontAwesomeIcon icon={getSortIconByFieldName('peso')} />
+                  <Translate contentKey="royalPetsApp.mascota.peso">Peso</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('peso')} />
                 </th>
                 <th className="hand" onClick={sort('urlFoto')}>
-                  Url Foto <FontAwesomeIcon icon={getSortIconByFieldName('urlFoto')} />
+                  <Translate contentKey="royalPetsApp.mascota.urlFoto">Url Foto</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('urlFoto')} />
                 </th>
                 <th className="hand" onClick={sort('fechaNacimiento')}>
-                  Fecha Nacimiento <FontAwesomeIcon icon={getSortIconByFieldName('fechaNacimiento')} />
+                  <Translate contentKey="royalPetsApp.mascota.fechaNacimiento">Fecha Nacimiento</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('fechaNacimiento')} />
                 </th>
                 <th className="hand" onClick={sort('genero')}>
-                  Genero <FontAwesomeIcon icon={getSortIconByFieldName('genero')} />
+                  <Translate contentKey="royalPetsApp.mascota.genero">Genero</Translate>{' '}
+                  <FontAwesomeIcon icon={getSortIconByFieldName('genero')} />
                 </th>
                 <th>
-                  Cliente <FontAwesomeIcon icon="sort" />
+                  <Translate contentKey="royalPetsApp.mascota.cliente">Cliente</Translate> <FontAwesomeIcon icon="sort" />
                 </th>
                 <th />
               </tr>
@@ -158,12 +167,17 @@ export const Mascota = () => {
                       <TextFormat type="date" value={mascota.fechaNacimiento} format={APP_LOCAL_DATE_FORMAT} />
                     ) : null}
                   </td>
-                  <td>{mascota.genero}</td>
+                  <td>
+                    <Translate contentKey={`royalPetsApp.Genero.${mascota.genero}`} />
+                  </td>
                   <td>{mascota.cliente ? <Link to={`/cliente/${mascota.cliente.id}`}>{mascota.cliente.id}</Link> : ''}</td>
                   <td className="text-end">
                     <div className="btn-group flex-btn-group-container">
                       <Button as={Link as any} to={`/mascota/${mascota.id}`} variant="info" size="sm" data-cy="entityDetailsButton">
-                        <FontAwesomeIcon icon="eye" /> <span className="d-none d-md-inline">Vista</span>
+                        <FontAwesomeIcon icon="eye" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.view">View</Translate>
+                        </span>
                       </Button>
                       <Button
                         as={Link as any}
@@ -172,7 +186,10 @@ export const Mascota = () => {
                         size="sm"
                         data-cy="entityEditButton"
                       >
-                        <FontAwesomeIcon icon="pencil-alt" /> <span className="d-none d-md-inline">Editar</span>
+                        <FontAwesomeIcon icon="pencil-alt" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.edit">Edit</Translate>
+                        </span>
                       </Button>
                       <Button
                         onClick={() =>
@@ -182,7 +199,10 @@ export const Mascota = () => {
                         size="sm"
                         data-cy="entityDeleteButton"
                       >
-                        <FontAwesomeIcon icon="trash" /> <span className="d-none d-md-inline">Eliminar</span>
+                        <FontAwesomeIcon icon="trash" />{' '}
+                        <span className="d-none d-md-inline">
+                          <Translate contentKey="entity.action.delete">Delete</Translate>
+                        </span>
                       </Button>
                     </div>
                   </td>
@@ -191,13 +211,17 @@ export const Mascota = () => {
             </tbody>
           </Table>
         ) : (
-          !loading && <div className="alert alert-warning">Ningún Mascotas encontrado</div>
+          !loading && (
+            <div className="alert alert-warning">
+              <Translate contentKey="royalPetsApp.mascota.home.notFound">No Mascotas found</Translate>
+            </div>
+          )
         )}
       </div>
       {totalItems ? (
         <div className={mascotaList && mascotaList.length > 0 ? '' : 'd-none'}>
           <div className="justify-content-center d-flex">
-            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} />
+            <JhiItemCount page={paginationState.activePage} total={totalItems} itemsPerPage={paginationState.itemsPerPage} i18nEnabled />
           </div>
           <div className="justify-content-center d-flex">
             <JhiPagination
