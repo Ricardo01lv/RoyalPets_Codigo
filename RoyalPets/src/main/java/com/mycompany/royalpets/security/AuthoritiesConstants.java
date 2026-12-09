@@ -15,7 +15,7 @@ public final class AuthoritiesConstants {
 
     public static final String EMPLEADO = "ROLE_EMPLEADO";
 
-    public static final String CLIENTE = "ROLE_CLIENTE"
+    public static final String CLIENTE = "ROLE_CLIENTE";
 
 
 

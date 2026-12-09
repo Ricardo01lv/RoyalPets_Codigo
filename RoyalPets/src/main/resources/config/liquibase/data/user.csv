@@ -3,3 +3,7 @@ id;login;password_hash;first_name;last_name;email;image_url;activated;lang_key;c
 2;user;$2a$10$VEjxo0jq2YG9Rbk2HmX9S.k1uZBGYUHdUcid3g/vfiEl7lwWgOH/K;User;User;user@localhost;;true;es;system;system
 3;empleado;$2a$10$SyXEWN4sOcdFQzmGU62tTuWgOSejLiY3HtTT4jFRMPCZq7SPvWkqy;Empleado;Empleado;mateus.majo27+1@gmail.com;;true;es;system;system
 4;veterinario;$2a$10$64eFGuOCembct9o8hZYB2uRTdsgTS2Ti10edgaAdGHz4xY8NXQNuS;Veterinario;Veterinario;mateus.majo+2@gmail.com;;true;es;system;system
+5;cliente;$2a$10$VEjxo0jq2YG9Rbk2HMX9S.k1uZBGYUHdUcid3g/vfiE7LwWgOH/K.;Cliente;Cliente;mateus.majo27+3@gmail.com;;true;es;system;system
+
+
+
