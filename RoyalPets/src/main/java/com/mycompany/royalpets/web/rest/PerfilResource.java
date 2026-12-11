@@ -57,7 +57,7 @@ public class PerfilResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE', 'ROLE_VETERINARIO')")
     public ResponseEntity<PerfilDTO> createPerfil(@Valid @RequestBody PerfilDTO perfilDTO) throws URISyntaxException {
         LOG.debug("REST request to save Perfil : {}", perfilDTO);
         if (perfilDTO.getId() != null) {
@@ -80,7 +80,7 @@ public class PerfilResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE', 'ROLE_VETERINARIO')")
     public ResponseEntity<PerfilDTO> updatePerfil(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody PerfilDTO perfilDTO
@@ -115,7 +115,7 @@ public class PerfilResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE', 'ROLE_VETERINARIO')")
     public ResponseEntity<PerfilDTO> partialUpdatePerfil(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody PerfilDTO perfilDTO
@@ -187,7 +187,7 @@ public class PerfilResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the perfilDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE', 'ROLE_VETERINARIO')")
     public ResponseEntity<PerfilDTO> getPerfil(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Perfil : {}", id);
         Optional<PerfilDTO> perfilDTO = perfilService.findOne(id);
