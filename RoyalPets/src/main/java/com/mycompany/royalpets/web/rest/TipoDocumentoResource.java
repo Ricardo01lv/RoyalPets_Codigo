@@ -80,6 +80,7 @@ public class TipoDocumentoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<TipoDocumentoDTO> updateTipoDocumento(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody TipoDocumentoDTO tipoDocumentoDTO
@@ -114,6 +115,7 @@ public class TipoDocumentoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<TipoDocumentoDTO> partialUpdateTipoDocumento(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody TipoDocumentoDTO tipoDocumentoDTO
@@ -145,6 +147,7 @@ public class TipoDocumentoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tipo Documentos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<List<TipoDocumentoDTO>> getAllTipoDocumentos(@org.springdoc.core.annotations.ParameterObject Pageable pageable) {
         LOG.debug("REST request to get a page of TipoDocumentos");
         Page<TipoDocumentoDTO> page = tipoDocumentoService.findAll(pageable);
@@ -159,6 +162,7 @@ public class TipoDocumentoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the tipoDocumentoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<TipoDocumentoDTO> getTipoDocumento(@PathVariable("id") Long id) {
         LOG.debug("REST request to get TipoDocumento : {}", id);
         Optional<TipoDocumentoDTO> tipoDocumentoDTO = tipoDocumentoService.findOne(id);
@@ -172,6 +176,7 @@ public class TipoDocumentoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteTipoDocumento(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete TipoDocumento : {}", id);
         tipoDocumentoService.delete(id);
