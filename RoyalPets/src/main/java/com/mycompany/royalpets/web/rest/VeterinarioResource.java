@@ -18,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +56,7 @@ public class VeterinarioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<VeterinarioDTO> createVeterinario(@Valid @RequestBody VeterinarioDTO veterinarioDTO) throws URISyntaxException {
         LOG.debug("REST request to save Veterinario : {}", veterinarioDTO);
         if (veterinarioDTO.getId() != null) {
@@ -77,6 +79,7 @@ public class VeterinarioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<VeterinarioDTO> updateVeterinario(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody VeterinarioDTO veterinarioDTO
@@ -111,6 +114,7 @@ public class VeterinarioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<VeterinarioDTO> partialUpdateVeterinario(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody VeterinarioDTO veterinarioDTO
@@ -143,6 +147,7 @@ public class VeterinarioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Veterinarios in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<VeterinarioDTO>> getAllVeterinarios(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +170,7 @@ public class VeterinarioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the veterinarioDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<VeterinarioDTO> getVeterinario(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Veterinario : {}", id);
         Optional<VeterinarioDTO> veterinarioDTO = veterinarioService.findOne(id);
@@ -178,6 +184,7 @@ public class VeterinarioResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteVeterinario(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Veterinario : {}", id);
         veterinarioService.delete(id);
