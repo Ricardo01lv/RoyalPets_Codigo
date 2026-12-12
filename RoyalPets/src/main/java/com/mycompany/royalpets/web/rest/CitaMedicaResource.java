@@ -19,6 +19,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -56,6 +57,7 @@ public class CitaMedicaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> createCitaMedica(@Valid @RequestBody CitaMedicaDTO citaMedicaDTO) throws URISyntaxException {
         LOG.debug("REST request to save CitaMedica : {}", citaMedicaDTO);
         if (citaMedicaDTO.getId() != null) {
@@ -78,6 +80,7 @@ public class CitaMedicaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> updateCitaMedica(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody CitaMedicaDTO citaMedicaDTO
@@ -112,6 +115,7 @@ public class CitaMedicaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> partialUpdateCitaMedica(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody CitaMedicaDTO citaMedicaDTO
@@ -145,6 +149,8 @@ public class CitaMedicaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Cita Medicas in body.
      */
     @GetMapping("")
+
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO')")
     public ResponseEntity<List<CitaMedicaDTO>> getAllCitaMedicas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "filter", required = false) String filter,
@@ -172,6 +178,7 @@ public class CitaMedicaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the citaMedicaDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> getCitaMedica(@PathVariable("id") Long id) {
         LOG.debug("REST request to get CitaMedica : {}", id);
         Optional<CitaMedicaDTO> citaMedicaDTO = citaMedicaService.findOne(id);
@@ -185,6 +192,7 @@ public class CitaMedicaResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCitaMedica(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete CitaMedica : {}", id);
         citaMedicaService.delete(id);
