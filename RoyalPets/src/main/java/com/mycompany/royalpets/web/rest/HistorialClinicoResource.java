@@ -18,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -58,6 +59,7 @@ public class HistorialClinicoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<HistorialClinicoDTO> createHistorialClinico(@Valid @RequestBody HistorialClinicoDTO historialClinicoDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save HistorialClinico : {}", historialClinicoDTO);
@@ -81,6 +83,7 @@ public class HistorialClinicoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<HistorialClinicoDTO> updateHistorialClinico(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody HistorialClinicoDTO historialClinicoDTO
@@ -115,6 +118,7 @@ public class HistorialClinicoResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<HistorialClinicoDTO> partialUpdateHistorialClinico(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody HistorialClinicoDTO historialClinicoDTO
@@ -147,6 +151,7 @@ public class HistorialClinicoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Historial Clinicos in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<List<HistorialClinicoDTO>> getAllHistorialClinicos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -169,6 +174,7 @@ public class HistorialClinicoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the historialClinicoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<HistorialClinicoDTO> getHistorialClinico(@PathVariable("id") Long id) {
         LOG.debug("REST request to get HistorialClinico : {}", id);
         Optional<HistorialClinicoDTO> historialClinicoDTO = historialClinicoService.findOne(id);
@@ -182,6 +188,7 @@ public class HistorialClinicoResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteHistorialClinico(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete HistorialClinico : {}", id);
         historialClinicoService.delete(id);

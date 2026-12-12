@@ -18,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +56,7 @@ public class ConsultaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<ConsultaDTO> createConsulta(@Valid @RequestBody ConsultaDTO consultaDTO) throws URISyntaxException {
         LOG.debug("REST request to save Consulta : {}", consultaDTO);
         if (consultaDTO.getId() != null) {
@@ -77,6 +79,7 @@ public class ConsultaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<ConsultaDTO> updateConsulta(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody ConsultaDTO consultaDTO
@@ -111,6 +114,7 @@ public class ConsultaResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<ConsultaDTO> partialUpdateConsulta(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody ConsultaDTO consultaDTO
@@ -143,6 +147,7 @@ public class ConsultaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Consultas in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<List<ConsultaDTO>> getAllConsultas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -165,6 +170,7 @@ public class ConsultaResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the consultaDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<ConsultaDTO> getConsulta(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Consulta : {}", id);
         Optional<ConsultaDTO> consultaDTO = consultaService.findOne(id);
@@ -178,6 +184,7 @@ public class ConsultaResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteConsulta(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete Consulta : {}", id);
         consultaService.delete(id);
