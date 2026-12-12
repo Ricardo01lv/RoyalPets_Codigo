@@ -18,6 +18,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import tech.jhipster.web.util.HeaderUtil;
@@ -55,6 +56,7 @@ public class CitaServicioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PostMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> createCitaServicio(@Valid @RequestBody CitaServicioDTO citaServicioDTO)
         throws URISyntaxException {
         LOG.debug("REST request to save CitaServicio : {}", citaServicioDTO);
@@ -78,6 +80,7 @@ public class CitaServicioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> updateCitaServicio(
         @PathVariable(value = "id", required = false) final Long id,
         @Valid @RequestBody CitaServicioDTO citaServicioDTO
@@ -112,6 +115,7 @@ public class CitaServicioResource {
      * @throws URISyntaxException if the Location URI syntax is incorrect.
      */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> partialUpdateCitaServicio(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody CitaServicioDTO citaServicioDTO
@@ -144,6 +148,7 @@ public class CitaServicioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Cita Servicios in body.
      */
     @GetMapping("")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO')")
     public ResponseEntity<List<CitaServicioDTO>> getAllCitaServicios(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -166,6 +171,7 @@ public class CitaServicioResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the citaServicioDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> getCitaServicio(@PathVariable("id") Long id) {
         LOG.debug("REST request to get CitaServicio : {}", id);
         Optional<CitaServicioDTO> citaServicioDTO = citaServicioService.findOne(id);
@@ -179,6 +185,7 @@ public class CitaServicioResource {
      * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
      */
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCitaServicio(@PathVariable("id") Long id) {
         LOG.debug("REST request to delete CitaServicio : {}", id);
         citaServicioService.delete(id);
