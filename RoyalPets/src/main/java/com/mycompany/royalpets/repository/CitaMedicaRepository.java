@@ -39,4 +39,9 @@ public interface CitaMedicaRepository extends JpaRepository<CitaMedica, Long> {
         "select citaMedica from CitaMedica citaMedica left join fetch citaMedica.mascota left join fetch citaMedica.veterinario where citaMedica.id =:id"
     )
     Optional<CitaMedica> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query(
+        "select citaMedica from CitaMedica citaMedica left join fetch citaMedica.mascota left join fetch citaMedica.veterinario where citaMedica.mascota.cliente.perfil.user.login = ?#{authentication.name}"
+    )
+    List<CitaMedica> findByMascotaClientePerfilUserIsCurrentUser();
 }

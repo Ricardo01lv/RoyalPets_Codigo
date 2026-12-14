@@ -1,99 +1,91 @@
 import './home.scss';
 
 import React from 'react';
-import { Alert, Col, Row } from 'react-bootstrap';
-import { Translate } from 'react-jhipster';
+import { Card, Col, Container, Row } from 'react-bootstrap';
 import { Link } from 'react-router';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 
 import { useAppSelector } from 'app/config/store';
+import { hasAnyAuthority } from 'app/shared/auth/private-route';
+import { Authority } from 'app/shared/jhipster/constants';
 
 export const Home = () => {
   const account = useAppSelector(state => state.authentication.account);
+  const authorities = account?.authorities;
+
+  const isAdmin = hasAnyAuthority(authorities, [Authority.ADMIN]);
+  const isCliente = hasAnyAuthority(authorities, [Authority.CLIENTE]);
+  const isEmpleado = hasAnyAuthority(authorities, [Authority.EMPLEADO]);
+  const isVeterinario = hasAnyAuthority(authorities, [Authority.VETERINARIO]);
 
   return (
-    <Row>
-      <Col md="3" className="pad">
-        <span className="hipster rounded" />
-      </Col>
-      <Col md="9">
-        <h1 className="display-4">
-          <Translate contentKey="home.title">Welcome, Java Hipster!</Translate>
-        </h1>
-        <p className="lead">
-          <Translate contentKey="home.subtitle">This is your homepage</Translate>
-        </p>
-        {account?.login ? (
-          <div>
-            <Alert variant="success">
-              <Translate contentKey="home.logged.message" interpolate={{ username: account.login }}>
-                You are logged in as user {account.login}.
-              </Translate>
-            </Alert>
-          </div>
-        ) : (
-          <div>
-            <Alert variant="warning">
-              <Translate contentKey="global.messages.info.authenticated.prefix">If you want to </Translate>
+    <div className="royal-home">
+      <section className="royal-hero">
+        <Container>
+          <Row className="align-items-center">
+            <Col lg={7}>
+              <span className="royal-badge">
+                <FontAwesomeIcon icon="asterisk" className="me-2" />
+                Clínica Veterinaria &amp; Spa de Mascotas
+              </span>
+              <h1 className="hero-title">
+                Cuidado médico de <span className="text-gold">primer nivel</span> para tu mascota
+              </h1>
+              <p className="hero-subtitle">
+                En <strong>RoyalPets</strong> gestionamos citas médicas, historial clínico digital y servicios estéticos de forma
+                rápida y segura.
+              </p>
 
-              <Link to="/login" className="alert-link">
-                <Translate contentKey="global.messages.info.authenticated.link"> sign in</Translate>
-              </Link>
-              <Translate contentKey="global.messages.info.authenticated.suffix">
-                , you can try the default accounts:
-                <br />- Administrator (login=&quot;admin&quot; and password=&quot;admin&quot;)
-                <br />- User (login=&quot;user&quot; and password=&quot;user&quot;).
-              </Translate>
-            </Alert>
+              {account?.login ? (
+                <div className="welcome-box">
+                  <p className="mb-2">
+                    Bienvenido, <strong className="text-gold">{account.login}</strong>
+                  </p>
+                  <div className="d-flex flex-wrap gap-2">
+                    <Link to="/perfil" className="btn btn-royal-gold">
+                      Mi Perfil
+                    </Link>
+                    {(isAdmin || isCliente || isEmpleado || isVeterinario) && (
+                      <Link to="/cita-medica" className="btn btn-royal-outline">
+                        Citas Médicas
+                      </Link>
+                    )}
+                    {(isAdmin || isCliente || isEmpleado || isVeterinario) && (
+                      <Link to="/mascota" className="btn btn-royal-outline">
+                        Mascotas
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <div className="d-flex flex-wrap gap-3 mt-4">
+                  <Link to="/login" className="btn btn-royal-gold btn-lg">
+                    Iniciar Sesión
+                  </Link>
+                  <Link to="/account/register" className="btn btn-royal-outline btn-lg">
+                    Crear Cuenta
+                  </Link>
+                </div>
+              )}
+            </Col>
 
-            <Alert variant="warning">
-              <Translate contentKey="global.messages.info.register.noaccount">You do not have an account yet?</Translate>&nbsp;
-              <Link to="/account/register" className="alert-link">
-                <Translate contentKey="global.messages.info.register.link">Register a new account</Translate>
-              </Link>
-            </Alert>
-          </div>
-        )}
-        <p>
-          <Translate contentKey="home.question">If you have any questions on JHipster:</Translate>
-        </p>
-
-        <ul>
-          <li>
-            <a href="https://www.jhipster.tech/" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.homepage">JHipster homepage</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://stackoverflow.com/tags/jhipster/info" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.stackoverflow">JHipster on Stack Overflow</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/jhipster/generator-jhipster/issues?state=open" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.bugtracker">JHipster bug tracker</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://gitter.im/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.chat">JHipster public chat room</Translate>
-            </a>
-          </li>
-          <li>
-            <a href="https://twitter.com/jhipster" target="_blank" rel="noopener noreferrer">
-              <Translate contentKey="home.link.follow">follow @jhipster on Twitter</Translate>
-            </a>
-          </li>
-        </ul>
-
-        <p>
-          <Translate contentKey="home.like">If you like JHipster, do not forget to give us a star on</Translate>{' '}
-          <a href="https://github.com/jhipster/generator-jhipster" target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          !
-        </p>
-      </Col>
-    </Row>
+            <Col lg={5} className="mt-4 mt-lg-0">
+              <Card className="royal-hero-card">
+                <Card.Body className="p-4">
+                  <h5 className="text-white fw-bold mb-3">Servicios RoyalPets</h5>
+                  <ul className="list-unstyled royal-check-list mb-0">
+                    <li>✔ Consultas médicas y vacunación</li>
+                    <li>✔ Historial clínico digital 24/7</li>
+                    <li>✔ Peluquería, baño y spa</li>
+                    <li>✔ Agendamiento de citas en línea</li>
+                  </ul>
+                </Card.Body>
+              </Card>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+    </div>
   );
 };
 

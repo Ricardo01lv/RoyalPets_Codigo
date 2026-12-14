@@ -5,7 +5,10 @@ import com.mycompany.royalpets.repository.ConsultaRepository;
 import com.mycompany.royalpets.service.ConsultaService;
 import com.mycompany.royalpets.service.dto.ConsultaDTO;
 import com.mycompany.royalpets.service.mapper.ConsultaMapper;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -71,6 +74,15 @@ public class ConsultaServiceImpl implements ConsultaService {
 
     public Page<ConsultaDTO> findAllWithEagerRelationships(Pageable pageable) {
         return consultaRepository.findAllWithEagerRelationships(pageable).map(consultaMapper::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ConsultaDTO> findByCurrentUser() {
+        LOG.debug("Request to get Consultas of current user");
+        return consultaRepository.findByHistorialClinicoMascotaClientePerfilUserIsCurrentUser().stream()
+            .map(consultaMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
     }
 
     @Override

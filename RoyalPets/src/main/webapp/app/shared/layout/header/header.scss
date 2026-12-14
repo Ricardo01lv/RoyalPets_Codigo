@@ -1,83 +1,146 @@
-$header-color: #fff;
-$header-color-secondary: #bbb;
-$header-color-hover: darken($header-color, 20%);
+$header-color: #ffffff;
+$header-color-secondary: #cbd5e1;
+$header-color-hover: #d4af37;
+$royal-navy: #0f172a;
+$royal-blue: #1e3a8a;
+$royal-gold: #d4af37;
 
 /* ==========================================================================
 Development Ribbon
 ========================================================================== */
 .ribbon {
-  background-color: rgba(170, 0, 0, 0.5);
+  background-color: rgba(212, 175, 55, 0.9);
   left: -3.5em;
-  -moz-transform: rotate(-45deg);
-  -ms-transform: rotate(-45deg);
-  -o-transform: rotate(-45deg);
-  -webkit-transform: rotate(-45deg);
   transform: rotate(-45deg);
   overflow: hidden;
   position: absolute;
   top: 40px;
   white-space: nowrap;
   width: 15em;
-  // Above the fixed navbar (1030) but below the toast notifications (9999).
-  z-index: 9000;
+  z-index: 99999;
   pointer-events: none;
-  opacity: 0.75;
+  opacity: 0.85;
+
   a {
-    color: #fff;
+    color: $royal-navy;
     display: block;
-    font-weight: 400;
+    font-weight: 700;
     margin: 1px 0;
     padding: 10px 50px;
     text-align: center;
     text-decoration: none;
-    text-shadow: 0 0 5px #444;
-    pointer-events: none;
+    font-size: 0.85rem;
   }
 }
 
 /* ==========================================================================
 Navbar styles
 ========================================================================== */
-.navbar-brand {
-  overflow: hidden;
-}
+.jh-navbar {
+  background: linear-gradient(90deg, $royal-navy 0%, $royal-blue 100%) !important;
+  border-bottom: 3px solid $royal-gold;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
 
-.jh-navbar .navbar-nav .nav-link {
-  padding-right: 0;
-  padding-left: 0;
+  .profile-image {
+    margin: -10px 0px;
+    height: 40px;
+    width: 40px;
+    border-radius: 50%;
+    border: 2px solid $royal-gold;
+  }
+
+  .dropdown-item.active,
+  .dropdown-item.active:focus,
+  .dropdown-item.active:hover {
+    background-color: $royal-navy;
+    color: $royal-gold;
+  }
+
+  .dropdown-toggle::after {
+    margin-left: 0.25em;
+  }
+
+  ul.navbar-nav {
+    padding: 0.3rem;
+
+    .nav-item {
+      margin-left: 0.75rem;
+    }
+  }
+
+  a.nav-link {
+    font-weight: 600;
+    color: $header-color !important;
+    transition: color 0.2s ease;
+
+    > span {
+      margin-left: 6px;
+    }
+
+    &:hover,
+    &:focus {
+      color: $header-color-hover !important;
+    }
+  }
+
+  .jh-navbar-toggler {
+    color: $royal-gold;
+    border-color: rgba(212, 175, 55, 0.5);
+    font-size: 1.4rem;
+    padding: 0.25rem 0.6rem;
+
+    &:hover {
+      color: #ffffff;
+    }
+  }
 }
 
 .navbar-version {
   font-size: 0.65em;
-  color: $header-color-secondary;
-  padding: 0 0 0 10px;
+  color: $royal-gold;
+  margin-left: 6px;
+  font-weight: 700;
 }
 
 .brand-logo {
+  display: flex;
+  align-items: center;
+
   &:hover {
     text-decoration: none;
   }
+
   .brand-icon {
-    height: 35px;
+    height: 42px;
     width: auto;
     display: inline-block;
+    margin-right: 10px;
+
     img {
-      width: 45px;
+      height: 100%;
+      width: auto;
+      border-radius: 8px;
     }
   }
 }
 
 .brand-title {
-  font-size: 1.25rem;
-  margin-left: 0.25rem;
-  color: $header-color;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+
   &:hover {
-    color: $header-color-hover;
+    color: $royal-gold;
     text-decoration: none;
   }
 }
 
 .loading-bar {
   height: 3px;
-  z-index: 1031;
+  background-color: $royal-gold;
+  position: absolute;
+  top: 0px;
+  left: 0px;
 }

@@ -1,6 +1,8 @@
 package com.mycompany.royalpets.web.rest;
 
 import com.mycompany.royalpets.repository.HistorialClinicoRepository;
+import com.mycompany.royalpets.security.AuthoritiesConstants;
+import com.mycompany.royalpets.security.SecurityUtils;
 import com.mycompany.royalpets.service.HistorialClinicoService;
 import com.mycompany.royalpets.service.dto.HistorialClinicoDTO;
 import com.mycompany.royalpets.web.rest.errors.BadRequestAlertException;
@@ -51,13 +53,6 @@ public class HistorialClinicoResource {
         this.historialClinicoRepository = historialClinicoRepository;
     }
 
-    /**
-     * {@code POST  /historial-clinicos} : Create a new historialClinico.
-     *
-     * @param historialClinicoDTO the historialClinicoDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new historialClinicoDTO, or with status {@code 400 (Bad Request)} if the historialClinico already has an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PostMapping("")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<HistorialClinicoDTO> createHistorialClinico(@Valid @RequestBody HistorialClinicoDTO historialClinicoDTO)
@@ -72,16 +67,6 @@ public class HistorialClinicoResource {
             .body(historialClinicoDTO);
     }
 
-    /**
-     * {@code PUT  /historial-clinicos/:id} : Updates an existing historialClinico.
-     *
-     * @param id the id of the historialClinicoDTO to save.
-     * @param historialClinicoDTO the historialClinicoDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated historialClinicoDTO,
-     * or with status {@code 400 (Bad Request)} if the historialClinicoDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the historialClinicoDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<HistorialClinicoDTO> updateHistorialClinico(
@@ -106,17 +91,6 @@ public class HistorialClinicoResource {
             .body(historialClinicoDTO);
     }
 
-    /**
-     * {@code PATCH  /historial-clinicos/:id} : Partial updates given fields of an existing historialClinico, field will ignore if it is null
-     *
-     * @param id the id of the historialClinicoDTO to save.
-     * @param historialClinicoDTO the historialClinicoDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated historialClinicoDTO,
-     * or with status {@code 400 (Bad Request)} if the historialClinicoDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the historialClinicoDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the historialClinicoDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<HistorialClinicoDTO> partialUpdateHistorialClinico(
@@ -143,19 +117,23 @@ public class HistorialClinicoResource {
         );
     }
 
-    /**
-     * {@code GET  /historial-clinicos} : get all the Historial Clinicos.
-     *
-     * @param pageable the pagination information.
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Historial Clinicos in body.
-     */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<HistorialClinicoDTO>> getAllHistorialClinicos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
     ) {
+        // Si el usuario tiene únicamente rol CLIENTE (y no es veterinario/admin), devuelve solo los historiales de sus mascotas
+        if (
+            SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.CLIENTE) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.ADMIN) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.VETERINARIO)
+        ) {
+            LOG.debug("REST request to get HistorialClinicos of current cliente");
+            List<HistorialClinicoDTO> misHistoriales = historialClinicoService.findByCurrentUser();
+            return ResponseEntity.ok().body(misHistoriales);
+        }
+
         LOG.debug("REST request to get a page of HistorialClinicos");
         Page<HistorialClinicoDTO> page;
         if (eagerload) {
@@ -167,12 +145,6 @@ public class HistorialClinicoResource {
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
 
-    /**
-     * {@code GET  /historial-clinicos/:id} : get the "id" historialClinico.
-     *
-     * @param id the id of the historialClinicoDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the historialClinicoDTO, or with status {@code 404 (Not Found)}.
-     */
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<HistorialClinicoDTO> getHistorialClinico(@PathVariable("id") Long id) {
@@ -181,12 +153,6 @@ public class HistorialClinicoResource {
         return ResponseUtil.wrapOrNotFound(historialClinicoDTO);
     }
 
-    /**
-     * {@code DELETE  /historial-clinicos/:id} : delete the "id" historialClinico.
-     *
-     * @param id the id of the historialClinicoDTO to delete.
-     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
-     */
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteHistorialClinico(@PathVariable("id") Long id) {

@@ -77,6 +77,15 @@ public class CitaMedicaServiceImpl implements CitaMedicaService {
         return citaMedicaRepository.findAllWithEagerRelationships(pageable).map(citaMedicaMapper::toDto);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<CitaMedicaDTO> findByCurrentUser() {
+        LOG.debug("Request to get CitaMedicas of current user");
+        return citaMedicaRepository.findByMascotaClientePerfilUserIsCurrentUser().stream()
+            .map(citaMedicaMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
+    }
+
     /**
      *  Get all the citaMedicas where Consulta is {@code null}.
      *  @return the list of entities.

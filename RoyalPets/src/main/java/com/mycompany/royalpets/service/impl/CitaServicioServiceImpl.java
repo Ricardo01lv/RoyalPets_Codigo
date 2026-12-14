@@ -5,7 +5,10 @@ import com.mycompany.royalpets.repository.CitaServicioRepository;
 import com.mycompany.royalpets.service.CitaServicioService;
 import com.mycompany.royalpets.service.dto.CitaServicioDTO;
 import com.mycompany.royalpets.service.mapper.CitaServicioMapper;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -71,6 +74,15 @@ public class CitaServicioServiceImpl implements CitaServicioService {
 
     public Page<CitaServicioDTO> findAllWithEagerRelationships(Pageable pageable) {
         return citaServicioRepository.findAllWithEagerRelationships(pageable).map(citaServicioMapper::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<CitaServicioDTO> findByCurrentUser() {
+        LOG.debug("Request to get CitaServicios of current user");
+        return citaServicioRepository.findByMascotaClientePerfilUserIsCurrentUser().stream()
+            .map(citaServicioMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
     }
 
     @Override

@@ -32,7 +32,7 @@ const EntitiesMenu = () => {
           <Translate contentKey="global.menu.entities.empleado" />
         </MenuItem>
       )}
-      {(isAdmin || isCliente || isEmpleado || isVeterinario) && (
+      {(isAdmin || isEmpleado || isVeterinario) && (
         <MenuItem icon="asterisk" to="/veterinario">
           <Translate contentKey="global.menu.entities.veterinario" />
         </MenuItem>
@@ -42,7 +42,7 @@ const EntitiesMenu = () => {
           <Translate contentKey="global.menu.entities.cliente" />
         </MenuItem>
       )}
-      {(isAdmin || isCliente || isEmpleado || isVeterinario) && (
+      {(isAdmin || isCliente || isEmpleado ) && (
         <MenuItem icon="asterisk" to="/servicio">
           <Translate contentKey="global.menu.entities.servicio" />
         </MenuItem>
@@ -52,7 +52,7 @@ const EntitiesMenu = () => {
           <Translate contentKey="global.menu.entities.mascota" />
         </MenuItem>
       )}
-      {(isAdmin || isCliente || isEmpleado || isVeterinario) && (
+      {(isAdmin || isCliente || isVeterinario) && (
         <MenuItem icon="asterisk" to="/cita-medica">
           <Translate contentKey="global.menu.entities.citaMedica" />
         </MenuItem>

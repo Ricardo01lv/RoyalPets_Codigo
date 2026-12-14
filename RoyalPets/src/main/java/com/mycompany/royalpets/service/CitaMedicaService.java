@@ -43,6 +43,13 @@ public interface CitaMedicaService {
     Page<CitaMedicaDTO> findAll(Pageable pageable);
 
     /**
+     * Get all the citaMedicas of the currently logged-in user.
+     *
+     * @return the list of entities.
+     */
+    List<CitaMedicaDTO> findByCurrentUser();
+
+    /**
      * Get all the CitaMedicaDTO where Consulta is {@code null}.
      *
      * @return the {@link List} of entities.

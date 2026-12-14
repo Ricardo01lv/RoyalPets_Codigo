@@ -39,4 +39,9 @@ public interface HistorialClinicoRepository extends JpaRepository<HistorialClini
         "select historialClinico from HistorialClinico historialClinico left join fetch historialClinico.mascota where historialClinico.id =:id"
     )
     Optional<HistorialClinico> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query(
+        "select historialClinico from HistorialClinico historialClinico left join fetch historialClinico.mascota where historialClinico.mascota.cliente.perfil.user.login = ?#{authentication.name}"
+    )
+    List<HistorialClinico> findByMascotaClientePerfilUserIsCurrentUser();
 }

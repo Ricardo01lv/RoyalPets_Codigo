@@ -1,10 +1,108 @@
-/* ==========================================================================
-Main page styles
-========================================================================== */
-.hipster {
-  display: inline-block;
-  width: 100%;
-  height: 497px;
-  background: url('/content/images/jhipster_family_member_3.svg') no-repeat center top;
-  background-size: contain;
+/* Paleta Corporativa RoyalPets: Azul Oscuro & Dorado */
+$royal-navy: #0f172a;
+$royal-blue: #1e3a8a;
+$royal-gold: #d4af37;
+$royal-gold-hover: #b89427;
+
+.royal-home {
+  margin: -1.5rem -1rem 0 -1rem;
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  .text-gold {
+    color: $royal-gold !important;
+  }
+
+  .btn-royal-gold {
+    background-color: $royal-gold;
+    border-color: $royal-gold;
+    color: $royal-navy;
+    font-weight: 700;
+    padding: 0.65rem 1.5rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background-color: $royal-gold-hover;
+      border-color: $royal-gold-hover;
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+  }
+
+  .btn-royal-outline {
+    background-color: transparent;
+    border: 2px solid $royal-gold;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background-color: $royal-gold;
+      color: $royal-navy;
+    }
+  }
+
+  .royal-hero {
+    background: linear-gradient(135deg, $royal-navy 0%, $royal-blue 100%);
+    color: #ffffff;
+    padding: 5rem 0;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    border-bottom: 4px solid $royal-gold;
+
+    .royal-badge {
+      display: inline-block;
+      background-color: rgba(212, 175, 55, 0.15);
+      border: 1px solid $royal-gold;
+      color: $royal-gold;
+      padding: 0.35rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero-title {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    .welcome-box {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid $royal-gold;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+    }
+
+    .royal-hero-card {
+      background-color: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 16px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+
+      .royal-check-list li {
+        color: #e2e8f0;
+        padding: 0.55rem 0;
+        font-size: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+        &:last-child {
+          border-bottom: none;
+        }
+      }
+    }
+  }
 }

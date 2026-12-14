@@ -5,7 +5,10 @@ import com.mycompany.royalpets.repository.HistorialClinicoRepository;
 import com.mycompany.royalpets.service.HistorialClinicoService;
 import com.mycompany.royalpets.service.dto.HistorialClinicoDTO;
 import com.mycompany.royalpets.service.mapper.HistorialClinicoMapper;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -74,6 +77,15 @@ public class HistorialClinicoServiceImpl implements HistorialClinicoService {
 
     public Page<HistorialClinicoDTO> findAllWithEagerRelationships(Pageable pageable) {
         return historialClinicoRepository.findAllWithEagerRelationships(pageable).map(historialClinicoMapper::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<HistorialClinicoDTO> findByCurrentUser() {
+        LOG.debug("Request to get HistorialClinicos of current user");
+        return historialClinicoRepository.findByMascotaClientePerfilUserIsCurrentUser().stream()
+            .map(historialClinicoMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
     }
 
     @Override

@@ -1,6 +1,8 @@
 package com.mycompany.royalpets.web.rest;
 
 import com.mycompany.royalpets.repository.CitaServicioRepository;
+import com.mycompany.royalpets.security.AuthoritiesConstants;
+import com.mycompany.royalpets.security.SecurityUtils;
 import com.mycompany.royalpets.service.CitaServicioService;
 import com.mycompany.royalpets.service.dto.CitaServicioDTO;
 import com.mycompany.royalpets.web.rest.errors.BadRequestAlertException;
@@ -48,13 +50,6 @@ public class CitaServicioResource {
         this.citaServicioRepository = citaServicioRepository;
     }
 
-    /**
-     * {@code POST  /cita-servicios} : Create a new citaServicio.
-     *
-     * @param citaServicioDTO the citaServicioDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new citaServicioDTO, or with status {@code 400 (Bad Request)} if the citaServicio already has an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PostMapping("")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> createCitaServicio(@Valid @RequestBody CitaServicioDTO citaServicioDTO)
@@ -69,16 +64,6 @@ public class CitaServicioResource {
             .body(citaServicioDTO);
     }
 
-    /**
-     * {@code PUT  /cita-servicios/:id} : Updates an existing citaServicio.
-     *
-     * @param id the id of the citaServicioDTO to save.
-     * @param citaServicioDTO the citaServicioDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated citaServicioDTO,
-     * or with status {@code 400 (Bad Request)} if the citaServicioDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the citaServicioDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> updateCitaServicio(
@@ -103,17 +88,6 @@ public class CitaServicioResource {
             .body(citaServicioDTO);
     }
 
-    /**
-     * {@code PATCH  /cita-servicios/:id} : Partial updates given fields of an existing citaServicio, field will ignore if it is null
-     *
-     * @param id the id of the citaServicioDTO to save.
-     * @param citaServicioDTO the citaServicioDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated citaServicioDTO,
-     * or with status {@code 400 (Bad Request)} if the citaServicioDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the citaServicioDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the citaServicioDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> partialUpdateCitaServicio(
@@ -140,19 +114,23 @@ public class CitaServicioResource {
         );
     }
 
-    /**
-     * {@code GET  /cita-servicios} : get all the Cita Servicios.
-     *
-     * @param pageable the pagination information.
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Cita Servicios in body.
-     */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<CitaServicioDTO>> getAllCitaServicios(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
     ) {
+        // Si el usuario tiene únicamente rol CLIENTE (y no es empleado/admin), devuelve solo las citas de servicio de sus mascotas
+        if (
+            SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.CLIENTE) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.ADMIN) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.EMPLEADO)
+        ) {
+            LOG.debug("REST request to get CitaServicios of current cliente");
+            List<CitaServicioDTO> misCitasServicios = citaServicioService.findByCurrentUser();
+            return ResponseEntity.ok().body(misCitasServicios);
+        }
+
         LOG.debug("REST request to get a page of CitaServicios");
         Page<CitaServicioDTO> page;
         if (eagerload) {
@@ -164,12 +142,6 @@ public class CitaServicioResource {
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
 
-    /**
-     * {@code GET  /cita-servicios/:id} : get the "id" citaServicio.
-     *
-     * @param id the id of the citaServicioDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the citaServicioDTO, or with status {@code 404 (Not Found)}.
-     */
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaServicioDTO> getCitaServicio(@PathVariable("id") Long id) {
@@ -178,12 +150,6 @@ public class CitaServicioResource {
         return ResponseUtil.wrapOrNotFound(citaServicioDTO);
     }
 
-    /**
-     * {@code DELETE  /cita-servicios/:id} : delete the "id" citaServicio.
-     *
-     * @param id the id of the citaServicioDTO to delete.
-     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
-     */
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCitaServicio(@PathVariable("id") Long id) {

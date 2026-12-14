@@ -1,6 +1,7 @@
 package com.mycompany.royalpets.service;
 
 import com.mycompany.royalpets.service.dto.HistorialClinicoDTO;
+import java.util.List;
 import java.util.Optional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -40,6 +41,13 @@ public interface HistorialClinicoService {
      * @return the list of entities.
      */
     Page<HistorialClinicoDTO> findAll(Pageable pageable);
+
+    /**
+     * Get all the historialClinicos of the currently logged-in user.
+     *
+     * @return the list of entities.
+     */
+    List<HistorialClinicoDTO> findByCurrentUser();
 
     /**
      * Get all the historialClinicos with eager load of many-to-many relationships.

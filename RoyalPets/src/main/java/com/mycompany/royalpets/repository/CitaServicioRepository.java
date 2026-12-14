@@ -39,4 +39,9 @@ public interface CitaServicioRepository extends JpaRepository<CitaServicio, Long
         "select citaServicio from CitaServicio citaServicio left join fetch citaServicio.mascota left join fetch citaServicio.empleado where citaServicio.id =:id"
     )
     Optional<CitaServicio> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query(
+        "select citaServicio from CitaServicio citaServicio left join fetch citaServicio.mascota left join fetch citaServicio.empleado where citaServicio.mascota.cliente.perfil.user.login = ?#{authentication.name}"
+    )
+    List<CitaServicio> findByMascotaClientePerfilUserIsCurrentUser();
 }

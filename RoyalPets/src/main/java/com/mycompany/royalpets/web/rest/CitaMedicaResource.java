@@ -1,6 +1,8 @@
 package com.mycompany.royalpets.web.rest;
 
 import com.mycompany.royalpets.repository.CitaMedicaRepository;
+import com.mycompany.royalpets.security.AuthoritiesConstants;
+import com.mycompany.royalpets.security.SecurityUtils;
 import com.mycompany.royalpets.service.CitaMedicaService;
 import com.mycompany.royalpets.service.dto.CitaMedicaDTO;
 import com.mycompany.royalpets.web.rest.errors.BadRequestAlertException;
@@ -49,13 +51,6 @@ public class CitaMedicaResource {
         this.citaMedicaRepository = citaMedicaRepository;
     }
 
-    /**
-     * {@code POST  /cita-medicas} : Create a new citaMedica.
-     *
-     * @param citaMedicaDTO the citaMedicaDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new citaMedicaDTO, or with status {@code 400 (Bad Request)} if the citaMedica already has an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PostMapping("")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> createCitaMedica(@Valid @RequestBody CitaMedicaDTO citaMedicaDTO) throws URISyntaxException {
@@ -69,16 +64,6 @@ public class CitaMedicaResource {
             .body(citaMedicaDTO);
     }
 
-    /**
-     * {@code PUT  /cita-medicas/:id} : Updates an existing citaMedica.
-     *
-     * @param id the id of the citaMedicaDTO to save.
-     * @param citaMedicaDTO the citaMedicaDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated citaMedicaDTO,
-     * or with status {@code 400 (Bad Request)} if the citaMedicaDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the citaMedicaDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> updateCitaMedica(
@@ -103,17 +88,6 @@ public class CitaMedicaResource {
             .body(citaMedicaDTO);
     }
 
-    /**
-     * {@code PATCH  /cita-medicas/:id} : Partial updates given fields of an existing citaMedica, field will ignore if it is null
-     *
-     * @param id the id of the citaMedicaDTO to save.
-     * @param citaMedicaDTO the citaMedicaDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated citaMedicaDTO,
-     * or with status {@code 400 (Bad Request)} if the citaMedicaDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the citaMedicaDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the citaMedicaDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> partialUpdateCitaMedica(
@@ -140,17 +114,8 @@ public class CitaMedicaResource {
         );
     }
 
-    /**
-     * {@code GET  /cita-medicas} : get all the Cita Medicas.
-     *
-     * @param pageable the pagination information.
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
-     * @param filter the filter of the request.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Cita Medicas in body.
-     */
     @GetMapping("")
-
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<CitaMedicaDTO>> getAllCitaMedicas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "filter", required = false) String filter,
@@ -160,6 +125,19 @@ public class CitaMedicaResource {
             LOG.debug("REST request to get all CitaMedicas where consulta is null");
             return new ResponseEntity<>(citaMedicaService.findAllWhereConsultaIsNull(), HttpStatus.OK);
         }
+
+        // Si el usuario tiene únicamente rol CLIENTE (y no es staff/admin), devuelve solo las citas de sus mascotas
+        if (
+            SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.CLIENTE) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.ADMIN) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.VETERINARIO) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.EMPLEADO)
+        ) {
+            LOG.debug("REST request to get CitaMedicas of current cliente");
+            List<CitaMedicaDTO> misCitas = citaMedicaService.findByCurrentUser();
+            return ResponseEntity.ok().body(misCitas);
+        }
+
         LOG.debug("REST request to get a page of CitaMedicas");
         Page<CitaMedicaDTO> page;
         if (eagerload) {
@@ -171,12 +149,6 @@ public class CitaMedicaResource {
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
 
-    /**
-     * {@code GET  /cita-medicas/:id} : get the "id" citaMedica.
-     *
-     * @param id the id of the citaMedicaDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the citaMedicaDTO, or with status {@code 404 (Not Found)}.
-     */
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<CitaMedicaDTO> getCitaMedica(@PathVariable("id") Long id) {
@@ -185,12 +157,6 @@ public class CitaMedicaResource {
         return ResponseUtil.wrapOrNotFound(citaMedicaDTO);
     }
 
-    /**
-     * {@code DELETE  /cita-medicas/:id} : delete the "id" citaMedica.
-     *
-     * @param id the id of the citaMedicaDTO to delete.
-     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
-     */
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteCitaMedica(@PathVariable("id") Long id) {

@@ -37,4 +37,9 @@ public interface TratamientoRepository extends JpaRepository<Tratamiento, Long> 
 
     @Query("select tratamiento from Tratamiento tratamiento left join fetch tratamiento.consulta where tratamiento.id =:id")
     Optional<Tratamiento> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query(
+        "select tratamiento from Tratamiento tratamiento left join fetch tratamiento.consulta where tratamiento.consulta.historialClinico.mascota.cliente.perfil.user.login = ?#{authentication.name}"
+    )
+    List<Tratamiento> findByConsultaHistorialClinicoMascotaClientePerfilUserIsCurrentUser();
 }

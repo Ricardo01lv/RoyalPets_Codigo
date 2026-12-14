@@ -1,3 +1,37 @@
-.footer {
-  height: 50px;
+$royal-navy: #0f172a;
+$royal-gold: #d4af37;
+
+.royal-footer {
+  background-color: $royal-navy;
+  color: #e2e8f0;
+  padding: 2rem 0;
+  border-top: 3px solid $royal-gold;
+  margin-top: auto;
+
+  .footer-brand {
+    color: #ffffff;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .text-gold {
+    color: $royal-gold !important;
+  }
+
+  .footer-desc {
+    font-size: 0.85rem;
+    color: #94a3b8;
+  }
+
+  .footer-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: $royal-gold;
+    }
+  }
 }

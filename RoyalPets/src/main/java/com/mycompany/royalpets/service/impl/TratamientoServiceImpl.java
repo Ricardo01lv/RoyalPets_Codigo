@@ -5,7 +5,10 @@ import com.mycompany.royalpets.repository.TratamientoRepository;
 import com.mycompany.royalpets.service.TratamientoService;
 import com.mycompany.royalpets.service.dto.TratamientoDTO;
 import com.mycompany.royalpets.service.mapper.TratamientoMapper;
+import java.util.LinkedList;
+import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -71,6 +74,15 @@ public class TratamientoServiceImpl implements TratamientoService {
 
     public Page<TratamientoDTO> findAllWithEagerRelationships(Pageable pageable) {
         return tratamientoRepository.findAllWithEagerRelationships(pageable).map(tratamientoMapper::toDto);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<TratamientoDTO> findByCurrentUser() {
+        LOG.debug("Request to get Tratamientos of current user");
+        return tratamientoRepository.findByConsultaHistorialClinicoMascotaClientePerfilUserIsCurrentUser().stream()
+            .map(tratamientoMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
     }
 
     @Override

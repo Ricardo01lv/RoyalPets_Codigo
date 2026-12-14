@@ -1,6 +1,8 @@
 package com.mycompany.royalpets.web.rest;
 
 import com.mycompany.royalpets.repository.ConsultaRepository;
+import com.mycompany.royalpets.security.AuthoritiesConstants;
+import com.mycompany.royalpets.security.SecurityUtils;
 import com.mycompany.royalpets.service.ConsultaService;
 import com.mycompany.royalpets.service.dto.ConsultaDTO;
 import com.mycompany.royalpets.web.rest.errors.BadRequestAlertException;
@@ -48,13 +50,6 @@ public class ConsultaResource {
         this.consultaRepository = consultaRepository;
     }
 
-    /**
-     * {@code POST  /consultas} : Create a new consulta.
-     *
-     * @param consultaDTO the consultaDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new consultaDTO, or with status {@code 400 (Bad Request)} if the consulta already has an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PostMapping("")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<ConsultaDTO> createConsulta(@Valid @RequestBody ConsultaDTO consultaDTO) throws URISyntaxException {
@@ -68,16 +63,6 @@ public class ConsultaResource {
             .body(consultaDTO);
     }
 
-    /**
-     * {@code PUT  /consultas/:id} : Updates an existing consulta.
-     *
-     * @param id the id of the consultaDTO to save.
-     * @param consultaDTO the consultaDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated consultaDTO,
-     * or with status {@code 400 (Bad Request)} if the consultaDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the consultaDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<ConsultaDTO> updateConsulta(
@@ -102,17 +87,6 @@ public class ConsultaResource {
             .body(consultaDTO);
     }
 
-    /**
-     * {@code PATCH  /consultas/:id} : Partial updates given fields of an existing consulta, field will ignore if it is null
-     *
-     * @param id the id of the consultaDTO to save.
-     * @param consultaDTO the consultaDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated consultaDTO,
-     * or with status {@code 400 (Bad Request)} if the consultaDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the consultaDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the consultaDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<ConsultaDTO> partialUpdateConsulta(
@@ -139,19 +113,23 @@ public class ConsultaResource {
         );
     }
 
-    /**
-     * {@code GET  /consultas} : get all the Consultas.
-     *
-     * @param pageable the pagination information.
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Consultas in body.
-     */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<ConsultaDTO>> getAllConsultas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
     ) {
+        // Si el usuario tiene únicamente rol CLIENTE (y no es veterinario/admin), devuelve solo las consultas de sus mascotas
+        if (
+            SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.CLIENTE) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.ADMIN) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.VETERINARIO)
+        ) {
+            LOG.debug("REST request to get Consultas of current cliente");
+            List<ConsultaDTO> misConsultas = consultaService.findByCurrentUser();
+            return ResponseEntity.ok().body(misConsultas);
+        }
+
         LOG.debug("REST request to get a page of Consultas");
         Page<ConsultaDTO> page;
         if (eagerload) {
@@ -163,12 +141,6 @@ public class ConsultaResource {
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
 
-    /**
-     * {@code GET  /consultas/:id} : get the "id" consulta.
-     *
-     * @param id the id of the consultaDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the consultaDTO, or with status {@code 404 (Not Found)}.
-     */
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<ConsultaDTO> getConsulta(@PathVariable("id") Long id) {
@@ -177,12 +149,6 @@ public class ConsultaResource {
         return ResponseUtil.wrapOrNotFound(consultaDTO);
     }
 
-    /**
-     * {@code DELETE  /consultas/:id} : delete the "id" consulta.
-     *
-     * @param id the id of the consultaDTO to delete.
-     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
-     */
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteConsulta(@PathVariable("id") Long id) {

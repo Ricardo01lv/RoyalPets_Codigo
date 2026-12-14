@@ -39,4 +39,9 @@ public interface ConsultaRepository extends JpaRepository<Consulta, Long> {
         "select consulta from Consulta consulta left join fetch consulta.citaMedica left join fetch consulta.historialClinico where consulta.id =:id"
     )
     Optional<Consulta> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query(
+        "select consulta from Consulta consulta left join fetch consulta.citaMedica left join fetch consulta.historialClinico where consulta.historialClinico.mascota.cliente.perfil.user.login = ?#{authentication.name}"
+    )
+    List<Consulta> findByHistorialClinicoMascotaClientePerfilUserIsCurrentUser();
 }

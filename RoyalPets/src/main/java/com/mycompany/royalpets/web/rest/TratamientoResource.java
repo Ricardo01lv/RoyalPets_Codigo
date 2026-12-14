@@ -1,6 +1,8 @@
 package com.mycompany.royalpets.web.rest;
 
 import com.mycompany.royalpets.repository.TratamientoRepository;
+import com.mycompany.royalpets.security.AuthoritiesConstants;
+import com.mycompany.royalpets.security.SecurityUtils;
 import com.mycompany.royalpets.service.TratamientoService;
 import com.mycompany.royalpets.service.dto.TratamientoDTO;
 import com.mycompany.royalpets.web.rest.errors.BadRequestAlertException;
@@ -48,13 +50,6 @@ public class TratamientoResource {
         this.tratamientoRepository = tratamientoRepository;
     }
 
-    /**
-     * {@code POST  /tratamientos} : Create a new tratamiento.
-     *
-     * @param tratamientoDTO the tratamientoDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new tratamientoDTO, or with status {@code 400 (Bad Request)} if the tratamiento already has an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PostMapping("")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<TratamientoDTO> createTratamiento(@Valid @RequestBody TratamientoDTO tratamientoDTO) throws URISyntaxException {
@@ -68,16 +63,6 @@ public class TratamientoResource {
             .body(tratamientoDTO);
     }
 
-    /**
-     * {@code PUT  /tratamientos/:id} : Updates an existing tratamiento.
-     *
-     * @param id the id of the tratamientoDTO to save.
-     * @param tratamientoDTO the tratamientoDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated tratamientoDTO,
-     * or with status {@code 400 (Bad Request)} if the tratamientoDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the tratamientoDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<TratamientoDTO> updateTratamiento(
@@ -102,17 +87,6 @@ public class TratamientoResource {
             .body(tratamientoDTO);
     }
 
-    /**
-     * {@code PATCH  /tratamientos/:id} : Partial updates given fields of an existing tratamiento, field will ignore if it is null
-     *
-     * @param id the id of the tratamientoDTO to save.
-     * @param tratamientoDTO the tratamientoDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated tratamientoDTO,
-     * or with status {@code 400 (Bad Request)} if the tratamientoDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the tratamientoDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the tratamientoDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<TratamientoDTO> partialUpdateTratamiento(
@@ -139,19 +113,23 @@ public class TratamientoResource {
         );
     }
 
-    /**
-     * {@code GET  /tratamientos} : get all the Tratamientos.
-     *
-     * @param pageable the pagination information.
-     * @param eagerload flag to eager load entities from relationships (This is applicable for many-to-many).
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Tratamientos in body.
-     */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<TratamientoDTO>> getAllTratamientos(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
     ) {
+        // Si el usuario tiene únicamente rol CLIENTE (y no es veterinario/admin), devuelve solo los tratamientos de sus mascotas
+        if (
+            SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.CLIENTE) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.ADMIN) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.VETERINARIO)
+        ) {
+            LOG.debug("REST request to get Tratamientos of current cliente");
+            List<TratamientoDTO> misTratamientos = tratamientoService.findByCurrentUser();
+            return ResponseEntity.ok().body(misTratamientos);
+        }
+
         LOG.debug("REST request to get a page of Tratamientos");
         Page<TratamientoDTO> page;
         if (eagerload) {
@@ -163,12 +141,6 @@ public class TratamientoResource {
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
 
-    /**
-     * {@code GET  /tratamientos/:id} : get the "id" tratamiento.
-     *
-     * @param id the id of the tratamientoDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the tratamientoDTO, or with status {@code 404 (Not Found)}.
-     */
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_CLIENTE')")
     public ResponseEntity<TratamientoDTO> getTratamiento(@PathVariable("id") Long id) {
@@ -177,12 +149,6 @@ public class TratamientoResource {
         return ResponseUtil.wrapOrNotFound(tratamientoDTO);
     }
 
-    /**
-     * {@code DELETE  /tratamientos/:id} : delete the "id" tratamiento.
-     *
-     * @param id the id of the tratamientoDTO to delete.
-     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
-     */
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteTratamiento(@PathVariable("id") Long id) {
