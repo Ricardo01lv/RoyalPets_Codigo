@@ -30,7 +30,9 @@ const AppRoutes = () => {
             <Route
               path="*"
               element={
-                <PrivateRoute hasAnyAuthorities={[Authority.ADMIN, Authority.USER]}>
+                <PrivateRoute
+                  hasAnyAuthorities={[Authority.ADMIN, Authority.USER, Authority.CLIENTE, Authority.EMPLEADO, Authority.VETERINARIO]}
+                >
                   <Account />
                 </PrivateRoute>
               }
@@ -53,7 +55,7 @@ const AppRoutes = () => {
           <Route
             path="*"
             element={
-              <PrivateRoute hasAnyAuthorities={[Authority.USER]}>
+              <PrivateRoute hasAnyAuthorities={[Authority.ADMIN, Authority.CLIENTE, Authority.EMPLEADO, Authority.VETERINARIO]}>
                 <EntitiesRoutes />
               </PrivateRoute>
             }
