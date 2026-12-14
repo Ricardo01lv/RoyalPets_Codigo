@@ -43,6 +43,13 @@ public interface MascotaService {
     Page<MascotaDTO> findAll(Pageable pageable);
 
     /**
+     * Get all the mascotas of the currently logged-in user.
+     *
+     * @return the list of entities.
+     */
+    List<MascotaDTO> findByCurrentUser();
+
+    /**
      * Get all the MascotaDTO where HistorialClinico is {@code null}.
      *
      * @return the {@link List} of entities.

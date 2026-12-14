@@ -73,6 +73,15 @@ public class MascotaServiceImpl implements MascotaService {
         return mascotaRepository.findAll(pageable).map(mascotaMapper::toDto);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<MascotaDTO> findByCurrentUser() {
+        LOG.debug("Request to get Mascotas of current user");
+        return mascotaRepository.findByClientePerfilUserIsCurrentUser().stream()
+            .map(mascotaMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
+    }
+
     /**
      *  Get all the mascotas where HistorialClinico is {@code null}.
      *  @return the list of entities.

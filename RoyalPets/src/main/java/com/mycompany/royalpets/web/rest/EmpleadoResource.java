@@ -147,7 +147,7 @@ public class EmpleadoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Empleados in body.
      */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<EmpleadoDTO>> getAllEmpleados(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "eagerload", required = false, defaultValue = "true") boolean eagerload
@@ -170,7 +170,7 @@ public class EmpleadoResource {
      * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the empleadoDTO, or with status {@code 404 (Not Found)}.
      */
     @GetMapping("/{id}")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_EMPLEADO')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<EmpleadoDTO> getEmpleado(@PathVariable("id") Long id) {
         LOG.debug("REST request to get Empleado : {}", id);
         Optional<EmpleadoDTO> empleadoDTO = empleadoService.findOne(id);

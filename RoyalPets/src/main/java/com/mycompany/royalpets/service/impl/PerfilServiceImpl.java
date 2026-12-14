@@ -77,6 +77,15 @@ public class PerfilServiceImpl implements PerfilService {
         return perfilRepository.findAllWithEagerRelationships(pageable).map(perfilMapper::toDto);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<PerfilDTO> findByCurrentUser() {
+        LOG.debug("Request to get Perfil of current user");
+        return perfilRepository.findByUserIsCurrentUser().stream()
+            .map(perfilMapper::toDto)
+            .collect(Collectors.toCollection(LinkedList::new));
+    }
+
     /**
      *  Get all the perfils where Empleado is {@code null}.
      *  @return the list of entities.

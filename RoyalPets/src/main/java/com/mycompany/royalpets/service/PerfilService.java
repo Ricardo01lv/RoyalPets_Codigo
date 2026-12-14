@@ -43,6 +43,13 @@ public interface PerfilService {
     Page<PerfilDTO> findAll(Pageable pageable);
 
     /**
+     * Get the perfil of the currently logged-in user.
+     *
+     * @return the list of entities.
+     */
+    List<PerfilDTO> findByCurrentUser();
+
+    /**
      * Get all the PerfilDTO where Empleado is {@code null}.
      *
      * @return the {@link List} of entities.

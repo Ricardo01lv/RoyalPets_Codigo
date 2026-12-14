@@ -37,4 +37,7 @@ public interface PerfilRepository extends JpaRepository<Perfil, Long> {
 
     @Query("select perfil from Perfil perfil left join fetch perfil.user left join fetch perfil.tipoDocumento where perfil.id =:id")
     Optional<Perfil> findOneWithToOneRelationships(@Param("id") Long id);
+
+    @Query("select perfil from Perfil perfil left join fetch perfil.user left join fetch perfil.tipoDocumento where perfil.user.login = ?#{authentication.name}")
+    List<Perfil> findByUserIsCurrentUser();
 }

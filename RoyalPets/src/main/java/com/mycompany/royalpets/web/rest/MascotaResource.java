@@ -1,6 +1,8 @@
 package com.mycompany.royalpets.web.rest;
 
 import com.mycompany.royalpets.repository.MascotaRepository;
+import com.mycompany.royalpets.security.AuthoritiesConstants;
+import com.mycompany.royalpets.security.SecurityUtils;
 import com.mycompany.royalpets.service.MascotaService;
 import com.mycompany.royalpets.service.dto.MascotaDTO;
 import com.mycompany.royalpets.web.rest.errors.BadRequestAlertException;
@@ -49,13 +51,6 @@ public class MascotaResource {
         this.mascotaRepository = mascotaRepository;
     }
 
-    /**
-     * {@code POST  /mascotas} : Create a new mascota.
-     *
-     * @param mascotaDTO the mascotaDTO to create.
-     * @return the {@link ResponseEntity} with status {@code 201 (Created)} and with body the new mascotaDTO, or with status {@code 400 (Bad Request)} if the mascota already has an ID.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PostMapping("")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_CLIENTE')")
     public ResponseEntity<MascotaDTO> createMascota(@Valid @RequestBody MascotaDTO mascotaDTO) throws URISyntaxException {
@@ -69,16 +64,6 @@ public class MascotaResource {
             .body(mascotaDTO);
     }
 
-    /**
-     * {@code PUT  /mascotas/:id} : Updates an existing mascota.
-     *
-     * @param id the id of the mascotaDTO to save.
-     * @param mascotaDTO the mascotaDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated mascotaDTO,
-     * or with status {@code 400 (Bad Request)} if the mascotaDTO is not valid,
-     * or with status {@code 500 (Internal Server Error)} if the mascotaDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PutMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
     public ResponseEntity<MascotaDTO> updateMascota(
@@ -103,20 +88,8 @@ public class MascotaResource {
             .body(mascotaDTO);
     }
 
-    /**
-     * {@code PATCH  /mascotas/:id} : Partial updates given fields of an existing mascota, field will ignore if it is null
-     *
-     * @param id the id of the mascotaDTO to save.
-     * @param mascotaDTO the mascotaDTO to update.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the updated mascotaDTO,
-     * or with status {@code 400 (Bad Request)} if the mascotaDTO is not valid,
-     * or with status {@code 404 (Not Found)} if the mascotaDTO is not found,
-     * or with status {@code 500 (Internal Server Error)} if the mascotaDTO couldn't be updated.
-     * @throws URISyntaxException if the Location URI syntax is incorrect.
-     */
     @PatchMapping(value = "/{id}", consumes = { "application/json", "application/merge-patch+json" })
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO')")
-
     public ResponseEntity<MascotaDTO> partialUpdateMascota(
         @PathVariable(value = "id", required = false) final Long id,
         @NotNull @RequestBody MascotaDTO mascotaDTO
@@ -141,15 +114,8 @@ public class MascotaResource {
         );
     }
 
-    /**
-     * {@code GET  /mascotas} : get all the Mascotas.
-     *
-     * @param pageable the pagination information.
-     * @param filter the filter of the request.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and the list of Mascotas in body.
-     */
     @GetMapping("")
-    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO')")
+    @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<List<MascotaDTO>> getAllMascotas(
         @org.springdoc.core.annotations.ParameterObject Pageable pageable,
         @RequestParam(name = "filter", required = false) String filter
@@ -158,18 +124,24 @@ public class MascotaResource {
             LOG.debug("REST request to get all Mascotas where historialClinico is null");
             return new ResponseEntity<>(mascotaService.findAllWhereHistorialClinicoIsNull(), HttpStatus.OK);
         }
+
+        if (
+            SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.CLIENTE) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.ADMIN) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.VETERINARIO) &&
+                !SecurityUtils.hasCurrentUserThisAuthority(AuthoritiesConstants.EMPLEADO)
+        ) {
+            LOG.debug("REST request to get Mascotas of current cliente");
+            List<MascotaDTO> misMascotas = mascotaService.findByCurrentUser();
+            return ResponseEntity.ok().body(misMascotas);
+        }
+
         LOG.debug("REST request to get a page of Mascotas");
         Page<MascotaDTO> page = mascotaService.findAll(pageable);
         HttpHeaders headers = PaginationUtil.generatePaginationHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), page);
         return ResponseEntity.ok().headers(headers).body(page.getContent());
     }
 
-    /**
-     * {@code GET  /mascotas/:id} : get the "id" mascota.
-     *
-     * @param id the id of the mascotaDTO to retrieve.
-     * @return the {@link ResponseEntity} with status {@code 200 (OK)} and with body the mascotaDTO, or with status {@code 404 (Not Found)}.
-     */
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN', 'ROLE_VETERINARIO', 'ROLE_EMPLEADO', 'ROLE_CLIENTE')")
     public ResponseEntity<MascotaDTO> getMascota(@PathVariable("id") Long id) {
@@ -178,12 +150,6 @@ public class MascotaResource {
         return ResponseUtil.wrapOrNotFound(mascotaDTO);
     }
 
-    /**
-     * {@code DELETE  /mascotas/:id} : delete the "id" mascota.
-     *
-     * @param id the id of the mascotaDTO to delete.
-     * @return the {@link ResponseEntity} with status {@code 204 (NO_CONTENT)}.
-     */
     @DeleteMapping("/{id}")
     @PreAuthorize("hasAnyAuthority('ROLE_ADMIN')")
     public ResponseEntity<Void> deleteMascota(@PathVariable("id") Long id) {
